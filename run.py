@@ -1,7 +1,7 @@
 """Run the lead enrichment.
 
-    python run.py leads.xlsx              every lead, one after another
-    python run.py leads.xlsx --lead 4     one lead only
+    python run.py input/leads.xlsx              every lead, one after another
+    python run.py input/leads.xlsx --lead 4     one lead only
 """
 import argparse
 import os

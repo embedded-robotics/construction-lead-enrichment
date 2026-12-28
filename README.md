@@ -2,41 +2,84 @@
 
 Give it an Excel file of construction leads. For each one it finds who is really developing the project, the person in charge, how to reach them, and the proof. If it can't find them, it says so.
 
-## Set up (once)
+## Set up from scratch (once)
+
+Run these in Terminal on a Mac or Linux. On Windows, use Anaconda Prompt and type `copy` instead of `cp`.
+
+**1. Install the tools**
+
+- [Git](https://git-scm.com/downloads)
+- [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install), which provides Python. Close and reopen Terminal after installing it.
+
+You don't need Node.js to run the app, because the built pages are already in `frontend/dist`. To change the pages, see [Change the pages](#change-the-pages).
+
+**2. Get the code**
 
 ```bash
+git clone https://github.com/embedded-robotics/construction-lead-enrichment.git
+cd construction-lead-enrichment
+```
+
+If the repository is private, sign in with a GitHub account that has been given access.
+
+**3. Create the Python environment**
+
+```bash
+conda create -n lead-enrichment -c conda-forge python=3.12 tesseract -y
 conda activate lead-enrichment
 pip install -r requirements.txt
 playwright install chromium
-conda install -c conda-forge tesseract -y    # optional: reads scanned PDFs
-cp .env.example .env                         # skip this if you already have a .env file
 ```
 
-Put your Serper and Claude API keys in `.env`.
+Tesseract reads scanned PDFs, and Playwright's Chromium opens pages that don't load the simple way.
+
+**4. Add your keys**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` in a text editor and paste each key after its `=` sign:
+
+- `SERPER_API_KEY`: from [serper.dev](https://serper.dev), for Google searches
+- `ANTHROPIC_API_KEY`: from the [Claude Console](https://platform.claude.com), for reading and deciding. The account needs API credit; a Claude subscription doesn't cover it.
+
+Never commit or share `.env`. Git already ignores it.
+
+**5. Check that it works**
+
+```bash
+python tests/test_offline.py
+python tests/test_server.py
+```
+
+Both should end with `OK`. They use an invented lead, need no keys and cost nothing.
 
 ## Run the web app
 
 ```bash
+conda activate lead-enrichment      # in every new Terminal window
 python server.py
 ```
 
-Open http://127.0.0.1:8000, choose the Excel file and press Start. Leads run one after another, and you can stop and continue at any time. Finished results stay on the page after a restart. Results made with `run.py` appear as "Earlier results".
+Open http://127.0.0.1:8000, choose an Excel file, such as `input/leads.xlsx`, and press Start. Leads run one after another, and you can stop and continue at any time. A new lead takes about 10 to 20 minutes and costs up to about $0.70. Press Ctrl+C in Terminal to close the app.
+ Finished results stay on the page after a restart. Results made with `run.py` appear as "Earlier results".
 
 The app only answers on this computer. It has no login, so don't put it on a public server as it is.
 
 ## Send the results to someone
 
 ```bash
-python export_html.py
+python export_html.py --output output/lead-results.html
 ```
 
-This saves `lead-results.html`: the same result pages in one file. It opens with a double-click and needs no server, keys or internet. For a file run in the web app, add `--run` and the id at the end of its address.
+This saves `output/lead-results.html`: the same result pages in one file. It opens with a double-click and needs no server, keys or internet. For a file run in the web app, add `--run` and the id at the end of its address.
 
 ## Run from Terminal instead
 
 ```bash
-python run.py leads.xlsx --lead 1     # one lead
-python run.py leads.xlsx              # every lead, one after another
+python run.py input/leads.xlsx --lead 1     # one lead
+python run.py input/leads.xlsx              # every lead, one after another
 ```
 
 The first sheet needs these headings: Lead, Project, Street address, City, State, ZIP, What is planned.
@@ -50,6 +93,8 @@ LEAD_BROWSER=minimized python server.py     # the same browser, minimized to the
 LEAD_BROWSER=hidden python server.py        # no window at all; some sites then refuse to load
 ```
 
+On Windows, run `set LEAD_BROWSER=minimized` first, then the command.
+
 To make it permanent, change `BROWSER` in `enrichment/settings.py`.
 
 ## Results
@@ -62,7 +107,7 @@ To make it permanent, change `BROWSER` in `enrichment/settings.py`.
 If a report lists "Owner to look up by hand", look it up and run that lead again. Earlier searches and pages are reused:
 
 ```bash
-python run.py leads.xlsx --lead 1 --owner-note "Owner: ... Sales: ... Mailing name: ..."
+python run.py input/leads.xlsx --lead 1 --owner-note "Owner: ... Sales: ... Mailing name: ..."
 ```
 
 ## How it works
@@ -90,20 +135,35 @@ The code, not the model, enforces these rules: a quote, name, email or phone num
 - It doesn't get around sites that refuse access. They are listed under "Not checked".
 - It doesn't guess email addresses or use people-search sites.
 
-## Test without keys
-
-```bash
-python tests/test_offline.py
-python tests/test_server.py
-```
-
 ## Change the pages
 
-You only need Node.js for this, not to run the app.
+You only need this to change how the app looks. It needs Node.js 22.12 or newer.
+
+**1. Install Node.js** in the same environment:
+
+```bash
+conda activate lead-enrichment
+conda install -c conda-forge "nodejs>=22.12" -y
+node --version
+```
+
+Or install the LTS version from [nodejs.org](https://nodejs.org).
+
+**2. Get the packages** (once):
 
 ```bash
 cd frontend
 npm install
-npm run dev      # live preview, with python server.py running as well
-npm run build    # updates frontend/dist
+```
+
+**3. See your changes live.** Keep `python server.py` running in another Terminal window, then run this and open the address it shows:
+
+```bash
+npm run dev
+```
+
+**4. Build the pages** when you're happy with them. This updates `frontend/dist`, which `python server.py` serves. Reload the page to see the new version.
+
+```bash
+npm run build
 ```
