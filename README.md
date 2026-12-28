@@ -84,16 +84,16 @@ python run.py input/leads.xlsx              # every lead, one after another
 
 The first sheet needs these headings: Lead, Project, Street address, City, State, ZIP, What is planned.
 
-A browser window opens for pages that don't load the simple way. Leave it alone; it closes by itself.
+Each lead opens and reads up to four pages at once. To change that, set `PARALLEL` in `enrichment/settings.py`; 1 means one after another.
 
-To keep it out of the way, add one of these to the start of either command:
+Chrome opens minimized for pages that don't load the simple way. It may flash up for a moment. Leave it alone; it closes by itself. To show or hide it, add one of these to the start of either command:
 
 ```bash
-LEAD_BROWSER=minimized python server.py     # the same browser, minimized to the Dock
-LEAD_BROWSER=hidden python server.py        # no window at all; some sites then refuse to load
+LEAD_BROWSER=visible python server.py     # opens in front, so you can watch
+LEAD_BROWSER=hidden python server.py      # no window at all; some sites then refuse to load
 ```
 
-On Windows, run `set LEAD_BROWSER=minimized` first, then the command.
+On Windows, run `set LEAD_BROWSER=visible` first, then the command.
 
 To make it permanent, change `BROWSER` in `enrichment/settings.py`.
 

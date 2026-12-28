@@ -1,6 +1,8 @@
 """The 11 steps of the method (version 12). One Enricher handles one lead."""
 import datetime as dt
 import re
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urlparse
 
 from . import settings as S
@@ -87,6 +89,15 @@ class Enricher:
 
     # ======================================================================
     def run(self):
+        """Slow work (searches, pages, Claude's reading) overlaps in the pool. Only this thread changes what we know,
+        always in the same order, so a repeat run gives the same answer."""
+        self.pool = ThreadPoolExecutor(S.PARALLEL)
+        try:
+            return self.steps()
+        finally:
+            self.pool.shutdown(cancel_futures=True)
+
+    def steps(self):
         self.say("Step 1   Reading the lead")
         self.step1_lead()
         self.say("Step 2a  Running the ten searches")
@@ -167,8 +178,7 @@ Split this construction lead into search terms.
             f"{p} {use} proposal residents council news",
             road and f"{road} {p} {use} {year - 1} minutes agenda",
         ]
-        for query in [q for q in ten if q][:S.BASE_SEARCHES]:
-            self.do_search("search", query)
+        self.search_all("search", [q for q in ten if q][:S.BASE_SEARCHES])
         self.label("this exact project, or this exact site")
 
     def step2_agenda_site(self):
@@ -269,13 +279,12 @@ Split this construction lead into search terms.
             self.read_text(self.owner_note, "supplied by the reader from the county record", "Owner note", "property_record")
             return
         area = f"{c['county']} County" if c["county"] else x["city"]
-        a = self.do_search("owner", f"{x['address'] or c['short_address']} {self.place} property owner parcel record")
-        b = self.do_search("owner", f"{area} {x['state']} official property search assessor auditor parcel")
+        a, b = self.search_all("owner", [f"{x['address'] or c['short_address']} {self.place} property owner parcel record",
+                                         f"{area} {x['state']} official property search assessor auditor parcel"])
         portal = self.pick(b + a, f"the official government site where anyone can look up property owners in "
                                   f"{area}, {x['state']}")
         self.label("this exact site: its owner, sales or parcel record", only=a)
-        for r in self.best(lambda r: r in a)[:2]:
-            self.open("owner", r["url"], "who owns this exact site, and past sales")
+        self.open_best("owner", lambda r: r in a, "who owns this exact site, and past sales", most=2)
         if not any(d["doc_type"] == "property_record" and d["same_site"] for d in self.docs):
             where = portal["url"] if portal else f"the {area} property records site"
             self.not_checked.append(f"Owner to look up by hand: {where}, address {x['address']}, {x['city']}. Look for "
@@ -284,11 +293,7 @@ Split this construction lead into search terms.
     # ---- Step 3 -----------------------------------------------------------
     def step3_confirm(self):
         focus = "this exact project: everyone named, their role, what happened and when"
-        while self.budget.can_open("confirm"):
-            batch = self.best(lambda r: r.get("keep"))
-            if not batch:
-                break
-            self.open("confirm", batch[0]["url"], focus)
+        self.open_best("confirm", lambda r: r.get("keep"), focus)
         self.read_previews(focus)
         # A parcel number found on the way is worth one more search.
         if not any(d["same_project"] for d in self.docs) and self.budget.can_search("search"):
@@ -297,8 +302,7 @@ Split this construction lead into search terms.
             if m:
                 self.do_search("search", f"{m.group(1).strip('.-')} {self.place}")
                 self.label("this exact project, or this exact site")
-                for r in self.best(lambda r: r.get("keep"))[:3]:
-                    self.open("confirm", r["url"], focus)
+                self.open_best("confirm", lambda r: r.get("keep"), focus, most=3)
                 self.read_previews(focus)
 
     def best(self, test):
@@ -552,13 +556,25 @@ gaps: only important things still missing that a search could fix. next_searches
         return self.refusals.get(host(url), 0) >= S.REFUSALS_PER_SITE
 
     def do_search(self, step, query):
-        if not self.budget.can_search(step) or query in [e["query"] for e in self.search_log]:
-            return []
-        self.budget.searched(step)
-        entry = {"n": self.budget.searches, "step": step, "query": query, "urls": []}
-        self.search_log.append(entry)
+        return self.search_all(step, [query])[0]
+
+    def search_all(self, step, queries):
+        """Run searches at the same time. Returns one list of results per query, in the same order."""
+        started = []
+        for query in queries:
+            if not self.budget.can_search(step) or query in [e["query"] for e in self.search_log]:
+                started.append(None)
+                continue
+            self.budget.searched(step)
+            entry = {"n": self.budget.searches, "step": step, "query": query, "urls": []}
+            self.search_log.append(entry)
+            started.append((entry, self.pool.submit(self.search.run, query)))
+        return [self.keep_results(*s) if s else [] for s in started]
+
+    def keep_results(self, entry, job):
+        query = entry["query"]
         try:
-            found = self.search.run(query)
+            found = job.result()
         except SetupError:
             raise
         except RuntimeError as e:
@@ -580,11 +596,12 @@ gaps: only important things still missing that a search could fix. next_searches
         """Ask the reader which results are worth opening. Reads titles and previews only."""
         todo = [r for r in (only if only is not None else self.results.values())
                 if "keep" not in r or only is not None and r["url"] not in self.tried]
-        for i in range(0, len(todo), 40):
-            batch = todo[i:i + 40]
+        batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
+
+        def ask(batch):
             rows = "\n".join(f"{n}. {r['title']} | {r['url']} | {r['date']} | {r['snippet'][:400]}"
                              for n, r in enumerate(batch, 1))
-            got = self.claude.ask(S.READ_MODEL, f"""TASK: LABEL
+            return self.claude.ask(S.READ_MODEL, f"""TASK: LABEL
 {self.lead_text()}
 
 We are looking for: {looking_for}
@@ -595,6 +612,8 @@ For each search result below, using only its title, link and preview:
 Return one entry for every result number.
 
 {rows}""", LABEL_FORM)
+
+        for batch, got in zip(batches, self.pool.map(ask, batches)):
             for item in got["results"]:
                 if 1 <= item["n"] <= len(batch):
                     batch[item["n"] - 1].update(keep=item["keep"], same_project=item["same_project"],
@@ -614,15 +633,11 @@ Return one entry for every result number.
     def research(self, step, queries, focus):
         """Search, label the results, then open the best ones while the step has pages left."""
         found = {}
-        for q in dict.fromkeys(queries):
-            found.update({r["url"]: r for r in self.do_search(step, q)})
+        for results in self.search_all(step, list(dict.fromkeys(queries))):
+            found.update({r["url"]: r for r in results})
         self.label(focus, only=[r for r in found.values() if r["url"] not in self.tried])
-        while self.budget.can_open(step):
-            todo = self.best(lambda r: r.get("keep") and r["url"] in found)
-            if not todo:
-                break
-            for url in self.open(step, todo[0]["url"], focus):
-                found[url] = self.results[url]
+        self.open_best(step, lambda r: r.get("keep") and r["url"] in found, focus,
+                       follow=lambda url: found.update({url: self.results[url]}))
         self.read_previews(focus)
 
     def read_previews(self, focus):
@@ -631,56 +646,138 @@ Return one entry for every result number.
                 and not on_site(r["url"], S.NEVER_OPEN) and (r["url"] in self.unread or self.skipped(r["url"])
                                                              or any(x in r["url"] for x in S.REDIRECT_LINKS))]
         todo.sort(key=lambda r: (not self.looks_like_agenda(r["url"]), -r.get("priority", 0)))
+        jobs = []
         for r in todo[:S.MAX_PREVIEWS_PER_STEP]:
             self.previewed.add(r["url"])
             text = "Search result preview, not the full page:\n" + "\n".join([r["title"], *r["previews"]])
-            self.read_text(text, r["url"], r["title"], focus=focus, preview=True)
+            jobs.append((r, text, self.pool.submit(self.ask_reader, text, r["url"], r["title"], focus, (), self.targets)))
+        for r, text, job in jobs:
+            self.keep_reading(job.result, text, r["url"], r["title"], preview=True)
 
+    # ---- opening pages -----------------------------------------------------
     def fetch(self, step, url, search_term=None):
-        """Open one page, with one retry. Returns None if it cannot be read."""
-        name = f"{url} (search box: {search_term})" if search_term else url
-        for attempt in (1, 2):
-            if not self.budget.can_open(step):
-                return None
-            try:
-                page = self.pages.search_box(url, search_term) if search_term else self.pages.open(url)
-                self.budget.opened(step)
-                self.page_log.append({"step": step, "url": name, "result": "opened"})
-                return page
-            except PageError as e:
-                self.budget.failed += 1
-                self.page_log.append({"step": step, "url": name, "result": f"failed: {e}"})
-                if e.refused:
-                    self.refusals[host(url)] = self.refusals.get(host(url), 0) + 1
-                    if self.skipped(url):
-                        self.not_checked.append(f"Any other pages on {host(url)}: skipped, because the site kept refusing")
-                if e.final or attempt == 2:
-                    self.not_checked.append(f"{name} ({e})")
-                    return None
+        """Open one page now, with one retry. Returns None if it cannot be read."""
+        if not self.budget.can_open(step):
+            return None
+        page, errors = self.load(url, search_term)
+        self.log_page(step, url, page, errors, search_term)
+        return page
 
-    def open(self, step, url, focus):
-        """Open and read a page. Returns new links worth following."""
+    def load(self, url, search_term=None):
+        """Safe to run in the pool: it changes nothing here. Returns the page, or None, and what went wrong."""
+        errors = []
+        while len(errors) < 2:
+            try:
+                return (self.pages.search_box(url, search_term) if search_term else self.pages.open(url)), errors
+            except PageError as e:
+                errors.append(e)
+                if e.final:
+                    break
+        return None, errors
+
+    def log_page(self, step, url, page, errors, search_term=None):
+        name = f"{url} (search box: {search_term})" if search_term else url
+        for e in errors:
+            self.budget.failed += 1
+            self.page_log.append({"step": step, "url": name, "result": f"failed: {e}"})
+            if e.refused:
+                self.refusals[host(url)] = self.refusals.get(host(url), 0) + 1
+                if self.skipped(url):
+                    self.not_checked.append(f"Any other pages on {host(url)}: skipped, because the site kept refusing")
+        if page is not None:
+            self.budget.opened(step)
+            self.page_log.append({"step": step, "url": name, "result": "opened"})
+        elif errors:
+            self.not_checked.append(f"{name} ({errors[-1]})")
+
+    def open_best(self, step, test, focus, most=None, follow=None):
+        """Open and read the best results, a few at a time, while the step has pages left.
+
+        Pages load together but are used in the order they were started. `follow` is told about links worth opening.
+        """
+        waiting, started = deque(), 0
+        while True:
+            while len(waiting) < S.PARALLEL:
+                room = self.budget.room(step, len(waiting))
+                if most is not None:
+                    room = min(room, most - started)
+                # Choose only among pages that would be opened anyway, so a busy site never loses its place to a weaker page.
+                url = next((r["url"] for r in self.best(test)[:room] if self.site_free(r["url"], waiting)), None)
+                if not url:
+                    break
+                waiting.append(self.start(url, focus))
+                started += 1
+            if not waiting:
+                return
+            for link in self.finish(step, *waiting.popleft()):
+                if follow:
+                    follow(link)
+
+    def site_free(self, url, waiting):
+        busy = sum(host(w[0]) == host(url) for w in waiting)
+        return busy < S.PAGES_PER_SITE and busy + self.refusals.get(host(url), 0) < S.REFUSALS_PER_SITE
+
+    def start(self, url, focus):
+        """Begin loading and reading a page in the pool, with a copy of everything it needs to know."""
         self.tried.add(url)
-        page = self.fetch(step, url)
+        title = self.results.get(url, {}).get("title", "")
+        words = [self.card["road_name"], self.card["short_address"], self.lead["project"],
+                 *tokens(self.card["road_name"]), *self.targets]
+        return url, title, self.pool.submit(self.load_and_read, url, title, focus, words, list(self.targets),
+                                            set(self.tried), dict(self.known))
+
+    def load_and_read(self, url, title, focus, words, targets, tried, known):
+        """Safe to run in the pool: it changes nothing here."""
+        page, errors = self.load(url)
+        if page is None:
+            return None, errors, "", [], None
+        text = relevant_text(page, words)
+        hit = [squash(w) for w in words if len(squash(w)) > 4]
+        links = [(l, u) for l, u in page["links"] if known.get(page_key(u), u) not in tried and l and (
+            re.search(r"packet|staff.?report|application|site.?plan|resolution|minutes|team|leadership|about|contact|"
+                      r"people|our.?compan", l, re.I) or any(h in squash(l) for h in hit))][:60]
+        try:
+            got = self.ask_reader(text, url, title, focus, links, targets)
+        except SetupError:
+            raise
+        except Exception as e:
+            got = e
+        return page, errors, text, links, got
+
+    def finish(self, step, url, title, job):
+        """Wait for a page and keep what it says. Returns new links worth following."""
+        page, errors, text, links, got = job.result()
+        self.log_page(step, url, page, errors)
         if page is None:
             self.unread.add(url)
             return []
-        words = [self.card["road_name"], self.card["short_address"], self.lead["project"],
-                 *tokens(self.card["road_name"]), *self.targets]
-        text = relevant_text(page, words)
-        hit = [squash(w) for w in words if len(squash(w)) > 4]
-        links = [(l, u) for l, u in page["links"] if self.known.get(page_key(u), u) not in self.tried and l and (
-            re.search(r"packet|staff.?report|application|site.?plan|resolution|minutes|team|leadership|about|contact|"
-                      r"people|our.?compan", l, re.I) or any(h in squash(l) for h in hit))][:60]
-        title = self.results.get(url, {}).get("title", "")
-        return self.read_text(text, url, title, focus=focus, links=links)
 
-    def read_text(self, text, url, title, doc_type=None, focus="who owns this exact site, and past sales", links=(),
-                  preview=False):
-        looking = f"\nNames we are looking into: {', '.join(self.targets)}" if self.targets else ""
-        menu = "\n".join(f"{n}. {l} | {u}" for n, (l, u) in enumerate(links, 1))
+        def answer():
+            if isinstance(got, Exception):
+                raise got
+            return got
+        return self.keep_reading(answer, text, url, title, links=links)
+
+    # ---- reading -----------------------------------------------------------
+    def read_text(self, text, url, title, doc_type=None, focus="who owns this exact site, and past sales"):
+        return self.keep_reading(lambda: self.ask_reader(text, url, title, focus, (), self.targets), text, url, title,
+                                 doc_type=doc_type)
+
+    def keep_reading(self, answer, text, url, title, doc_type=None, links=(), preview=False):
         try:
-            got = self.claude.ask(S.READ_MODEL, f"""TASK: READ
+            got = answer()
+        except SetupError:
+            raise
+        except Exception as e:
+            self.not_checked.append(f"{url} (opened, but could not be read: {type(e).__name__})")
+            return []
+        return self.keep_facts(got, text, url, title, doc_type, links, preview)
+
+    def ask_reader(self, text, url, title, focus, links, targets):
+        """Safe to run in the pool: it changes nothing here."""
+        looking = f"\nNames we are looking into: {', '.join(targets)}" if targets else ""
+        menu = "\n".join(f"{n}. {l} | {u}" for n, (l, u) in enumerate(links, 1))
+        return self.claude.ask(S.READ_MODEL, f"""TASK: READ
 {self.lead_text()}{looking}
 
 We are looking for: {focus}
@@ -703,12 +800,6 @@ PAGE: {title}
 <page>
 {text}
 </page>""", READ_FORM)
-        except SetupError:
-            raise
-        except Exception as e:
-            self.not_checked.append(f"{url} (opened, but could not be read: {type(e).__name__})")
-            return []
-        return self.keep_facts(got, text, url, title, doc_type, links, preview)
 
     def keep_facts(self, got, text, url, title, doc_type, links, preview=False):
         """Keep only what the page really says: quotes, names and contacts must appear in its text."""

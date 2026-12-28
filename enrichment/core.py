@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -53,6 +54,7 @@ class Budget:
         self.searches = self.pages = self.failed = self.credits = 0
         self.cost = 0.0
         self.by_step = {}
+        self._lock = threading.Lock()
 
     def _allowed(self, step, which, used, total):
         later = self.ORDER[self.ORDER.index(step) + 1:]
@@ -65,6 +67,20 @@ class Budget:
 
     def can_open(self, step):
         return self.failed < S.MAX_FAILED_PAGES and self._allowed(step, 1, self.pages, S.MAX_PAGES)
+
+    def room(self, step, waiting):
+        """How many more pages may start, when some are still loading."""
+        if self.failed + 2 * waiting >= S.MAX_FAILED_PAGES:     # each page may fail twice
+            return 0
+        later = self.ORDER[self.ORDER.index(step) + 1:]
+        reserve = sum(S.RESERVE.get(x, (0, 0))[1] for x in later)
+        return max(0, min(S.STEP_LIMITS[step][1] - self.by_step.get(step, [0, 0])[1],
+                          S.MAX_PAGES - reserve - self.pages) - waiting)
+
+    def spend(self, dollars, credits=0):
+        with self._lock:                    # several searches and readings may finish together
+            self.cost += dollars
+            self.credits += credits
 
     def searched(self, step):
         self.searches += 1

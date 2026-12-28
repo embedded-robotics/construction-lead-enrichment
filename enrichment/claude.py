@@ -35,7 +35,7 @@ class Claude:
     def __init__(self, key, budget):
         import anthropic
         self.sdk, self.budget = anthropic, budget
-        self.client = anthropic.Anthropic(api_key=key, max_retries=4, timeout=300)
+        self.client = anthropic.Anthropic(api_key=key, max_retries=8, timeout=300)
 
     def ask(self, model, prompt, schema):
         key = json.dumps([model, SYSTEM, prompt, schema], sort_keys=True)
@@ -70,4 +70,4 @@ class Claude:
     def _cost(self, model, usage):
         long = f"{model}:long"
         rate = S.PRICES[long] if usage.input_tokens > 100_000 and long in S.PRICES else S.PRICES.get(model, (0, 0))
-        self.budget.cost += (usage.input_tokens * rate[0] + usage.output_tokens * rate[1]) / 1e6
+        self.budget.spend((usage.input_tokens * rate[0] + usage.output_tokens * rate[1]) / 1e6)

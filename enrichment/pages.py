@@ -3,6 +3,8 @@ import base64
 import io
 import os
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
@@ -14,6 +16,7 @@ from .core import PageError, SetupError, cached, store
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LeadEnrichment/1.0)",
            "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.8"}
 MAX_BYTES = 80_000_000
+PDF_LOCK = threading.Lock()         # the PDF library can only do one thing at a time
 REFUSED = re.compile(r"access denied|verify (that )?you are (a )?human|are you a robot|captcha|"
                      r"attention required|unusual traffic|enable javascript and cookies|just a moment", re.I)
 
@@ -37,6 +40,7 @@ class Pages:
     def __init__(self):
         self._pw = self._browser = self._context = self._kept = None
         self._robots = {}
+        self._chrome = ThreadPoolExecutor(1)    # the browser must always be used from the same thread
 
     # ---- public ------------------------------------------------------------
     def open(self, url):
@@ -53,7 +57,7 @@ class Pages:
         except PageError as e:
             if e.final or not S.USE_BROWSER:
                 raise
-            body = self._in_browser(url)
+            body = self._chrome.submit(self._in_browser, url).result()
             try:
                 page = self._parse(*body)
             except PageError as e2:         # it opened, so opening it again changes nothing
@@ -69,6 +73,11 @@ class Pages:
             return page
         if not S.USE_BROWSER:
             raise PageError("the site's search box needs the browser", final=True)
+        page = self._chrome.submit(self._use_search_box, url, term).result()
+        store("page", key, page)
+        return page
+
+    def _use_search_box(self, url, term):
         tab = self._tab()
         try:
             self._goto(tab, url)
@@ -86,17 +95,19 @@ class Pages:
             box.fill(term)
             box.press("Enter")
             self._settle(tab)
-            page = self._html(tab.content().encode(), tab.url)
+            return self._html(tab.content().encode(), tab.url)
         except PageError:
             raise
         except Exception as e:
             raise PageError(f"the search box did not work ({type(e).__name__})") from None
         finally:
             self._done(tab)
-        store("page", key, page)
-        return page
 
     def close(self):
+        self._chrome.submit(self._quit).result()
+        self._chrome.shutdown()
+
+    def _quit(self):
         for thing in (self._browser, self._pw):
             try:
                 if thing:
@@ -136,7 +147,7 @@ class Pages:
     def _tab(self):
         mode = self._mode()
         if self._browser and not self._browser.is_connected():      # someone quit it: start again
-            self.close()
+            self._quit()
         if not self._context:
             try:
                 from playwright.sync_api import sync_playwright
@@ -144,7 +155,7 @@ class Pages:
                 self._browser = self._pw.chromium.launch(headless=mode == "hidden")
                 self._context = self._browser.new_context()
             except Exception as e:
-                self.close()
+                self._quit()
                 raise SetupError("The browser could not start. Run: playwright install chromium\n"
                                  f"({str(e).splitlines()[0][:160]})") from None
         if mode != "minimized":
@@ -299,31 +310,32 @@ class Pages:
     @staticmethod
     def _pdf(body):
         import pymupdf
-        try:
-            doc = pymupdf.open(stream=body, filetype="pdf")
-        except Exception:
-            raise PageError("the PDF is damaged", final=True) from None
-        if doc.needs_pass:
-            raise PageError("the PDF is password protected", final=True)
-        parts, links, scans = [], [], 0
-        for page in doc:
-            text = page.get_text().strip()
-            if len(text) < 40 and scans < S.MAX_OCR_PAGES:
-                scans += 1
-                text = Pages._ocr(page) or text
-            parts.append(text)
-            for link in page.get_links():
-                if str(link.get("uri", "")).startswith("http"):
-                    label = " ".join(page.get_textbox(link["from"]).split())[:200]
-                    links.append([label, link["uri"]])
+        parts, links, scans = [], [], {}
+        with PDF_LOCK:
+            try:
+                doc = pymupdf.open(stream=body, filetype="pdf")
+            except Exception:
+                raise PageError("the PDF is damaged", final=True) from None
+            if doc.needs_pass:
+                raise PageError("the PDF is password protected", final=True)
+            for page in doc:
+                text = page.get_text().strip()
+                if len(text) < 40 and len(scans) < S.MAX_OCR_PAGES:
+                    scans[len(parts)] = page.get_pixmap(dpi=200).tobytes("png")
+                parts.append(text)
+                for link in page.get_links():
+                    if str(link.get("uri", "")).startswith("http"):
+                        label = " ".join(page.get_textbox(link["from"]).split())[:200]
+                        links.append([label, link["uri"]])
+        for n, picture in scans.items():
+            parts[n] = Pages._ocr(picture) or parts[n]
         return {"parts": parts, "links": links[:600], "pdf": True}
 
     @staticmethod
-    def _ocr(page):
+    def _ocr(png):
         try:
             import pytesseract
             from PIL import Image
-            png = page.get_pixmap(dpi=200).tobytes("png")
             return pytesseract.image_to_string(Image.open(io.BytesIO(png))).strip()
         except Exception:       # OCR is optional: without Tesseract, scans stay unread
             return ""

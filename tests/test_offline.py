@@ -4,11 +4,14 @@
 """
 import json
 import os
+import random
 import re
 import sys
 import tempfile
 import threading
+import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -269,14 +272,52 @@ class Offline(unittest.TestCase):
         finally:
             pages.close()
 
+    def test_parallel_keeps_order_and_limits(self):
+        """Pages load together, in any order, but the result is the same every time and no site gets too many visits."""
+        def go():
+            now, most, lock = {}, {"all": 0, "site": 0}, threading.Lock()
+
+            class SlowPages:
+                def open(self, url):
+                    with lock:
+                        now[url] = url.split("/")[2]
+                        most["all"] = max(most["all"], len(now))
+                        most["site"] = max(most["site"], max(map(list(now.values()).count, now.values())))
+                    time.sleep(random.uniform(0.01, 0.06))
+                    with lock:
+                        del now[url]
+                    return {"parts": [f"Words from {url}. " * 5], "links": [], "pdf": False}
+
+            class Reader:
+                def ask(self, model, prompt, schema):
+                    url = re.search(r"https://\S+", prompt.split("PAGE:")[1]).group(0)
+                    return {"same_site": True, "same_project": False, "matching_quote": "", "doc_type": "news", "doc_date": "",
+                            "people": [], "contacts": [], "follow": [],
+                            "events": [{"date": "", "what": url, "quote": f"Words from {url}."}]}
+
+            e = Enricher(LEAD, None, SlowPages(), Reader(), Budget(), say=lambda s: None)
+            e.card = {"road_name": "Sample Rd", "short_address": "100 Sample Rd", "use": "self-storage"}
+            for n in range(30):
+                url = f"https://site{n % 5}.example/{n}"
+                e.results[url] = {"title": str(n), "url": url, "date": "", "keep": True, "priority": 5 - n // 6}
+            e.pool = ThreadPoolExecutor(S.PARALLEL)
+            e.open_best("confirm", lambda r: r["keep"], "test")
+            e.pool.shutdown()
+            return [f["what"] for f in e.facts], most
+
+        runs = [go() for _ in range(4)]
+        self.assertEqual(len(runs[0][0]), S.STEP_LIMITS["confirm"][1])
+        self.assertTrue(all(facts == runs[0][0] for facts, _ in runs), "the order must not depend on which page is fastest")
+        self.assertTrue(all(1 < m["all"] <= S.PARALLEL and m["site"] <= S.PAGES_PER_SITE for _, m in runs), runs)
+
     def test_browser_choice(self):
         old = dict(os.environ)
         try:
             os.environ.pop("LEAD_HEADLESS")
             os.environ.pop("LEAD_BROWSER", None)
-            self.assertEqual(Pages._mode(), "visible")
-            os.environ["LEAD_BROWSER"] = "Minimized"
             self.assertEqual(Pages._mode(), "minimized")
+            os.environ["LEAD_BROWSER"] = "Visible"
+            self.assertEqual(Pages._mode(), "visible")
             os.environ["LEAD_BROWSER"] = "small"
             self.assertRaises(SetupError, Pages._mode)
         finally:

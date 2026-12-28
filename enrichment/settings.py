@@ -23,6 +23,10 @@ STEP_LIMITS = {
 RESERVE = {"status": (3, 3), "person": (2, 2), "contact": (5, 5)}
 GAP_ROUNDS = 2             # extra rounds to fill gaps at the end
 
+# ---- Working in parallel (still one lead at a time) -------------------------
+PARALLEL = 4               # searches, pages and Claude readings at the same time; 1 = one after another
+PAGES_PER_SITE = 2         # pages open on one website at the same time
+
 # ---- Models ----------------------------------------------------------------
 READ_MODEL = "claude-haiku-5-5"      # labels search results and reads pages
 DECIDE_MODEL = "claude-sonnet-5-6"   # weighs the evidence and decides
@@ -40,7 +44,7 @@ SERPER_PRICE_PER_CREDIT = 0.001
 
 # ---- Pages -----------------------------------------------------------------
 USE_BROWSER = True          # open a page in a real browser if it does not load normally
-BROWSER = "visible"         # "visible", "minimized" (the same browser, kept out of the way)
+BROWSER = "minimized"       # "minimized" (kept out of the way), "visible" (opens in front)
                             # or "hidden" (no window at all; some sites then refuse to load)
 FOLLOW_ROBOTS_TXT = False   # True skips pages whose site asks automated tools to stay out
 MAX_OCR_PAGES = 40          # scanned pages to read per PDF

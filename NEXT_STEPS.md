@@ -8,7 +8,7 @@ A lead now takes about 10 to 20 minutes. Measured over about 114 minutes of real
 
 Times below are estimates, not tested.
 
-- [ ] **Work in parallel within a lead.** Run searches together, and open and read about four pages at once. Still one lead at a time. Likely 4 to 6 minutes per lead.
+- [x] **Work in parallel within a lead.** Searches run together, and up to four pages open and are read at once. Still one lead at a time.
 - [ ] **Wait less.** Give up sooner on slow pages, and remember for a week which sites refuse access. Likely saves 1 to 3 minutes per lead.
 - [ ] **Early answer.** Show a first result as soon as the applicant is found, marked "still checking", then improve it.
 - [ ] **Run in the background.** Process new leads overnight, so results are ready in the morning.

@@ -20,8 +20,7 @@ class Search:
             if data is None:
                 data = self._call(query, page)
                 store("search", f"{query}|{page}", data)
-                self.budget.credits += 1
-                self.budget.cost += S.SERPER_PRICE_PER_CREDIT
+                self.budget.spend(S.SERPER_PRICE_PER_CREDIT, credits=1)
             organic = data.get("organic") or []
             found += organic
             if len(organic) < 8:       # nothing more to fetch
