@@ -310,6 +310,51 @@ class Offline(unittest.TestCase):
         self.assertTrue(all(facts == runs[0][0] for facts, _ in runs), "the order must not depend on which page is fastest")
         self.assertTrue(all(1 < m["all"] <= S.PARALLEL and m["site"] <= S.PAGES_PER_SITE for _, m in runs), runs)
 
+    def test_notes_are_removed_from_names(self):
+        e = Enricher(LEAD, None, None, None, Budget())
+        e.facts = [{"name": n} for n in ("Dana Example", "North Sample LLC", "South Sample LLC")]
+        self.assertEqual(e.supported("Dana Example (contact for North Sample LLC; control not shown) [12]"), "Dana Example")
+        self.assertEqual(e.supported("Disputed: North Sample, LLC and South Sample, LLC [3]"), "North Sample LLC")
+        self.assertEqual(e.supported("North Sample, LLC and South Sample, LLC", several=True), "North Sample LLC; South Sample LLC")
+        self.assertEqual(e.supported("Invented Person"), "")
+
+    def test_person_is_looked_up_by_name(self):
+        """The person's own company never mentions the project, so it is found only by searching for the name alone."""
+        asked = []
+
+        class Web:
+            def run(self, query):
+                asked.append(query)
+                return [{"title": "Our staff", "url": "https://fuel.example/staff", "date": "", "snippet": "Dana Example, owner"}]
+
+            def open(self, url):
+                return {"parts": ["Example Fuel Company. Dana Example, owner. Call (555) 555-0142."], "links": [], "pdf": False}
+
+        class Reader:
+            def ask(self, model, prompt, schema):
+                if prompt.startswith("TASK: LABEL"):
+                    about = "even if it does not mention the project" in prompt and "Dana Example" in prompt.split("For each search")[0]
+                    return {"results": [{"n": 1, "keep": about, "same_project": False, "priority": 3}]}
+                return {"same_site": False, "same_project": False, "matching_quote": "", "doc_type": "company_site", "doc_date": "",
+                        "events": [], "follow": [],
+                        "people": [{"name": "Dana Example", "is_company": False, "role": "other", "job_title": "owner",
+                                    "employer": "Example Fuel Company", "quote": "Dana Example, owner"}],
+                        "contacts": [{"belongs_to": "Example Fuel Company", "kind": "phone", "value": "(555) 555-0142",
+                                      "use": "company_general"}]}
+
+        web = Web()
+        e = Enricher(LEAD, web, web, Reader(), Budget(), say=lambda s: None)
+        e.card, e.place = {"road_name": "Sample Rd", "short_address": "100 Sample Rd", "use": "self-storage"}, "Exampleton OH"
+        answer = {"contact_person": "Dana Example", "backup_person": "", "developer": "Sample Storage LLC", "real_company": "",
+                  "landowner": "", "contacts": []}
+        e.pool = ThreadPoolExecutor(S.PARALLEL)
+        self.assertTrue(e.look_up(answer))
+        self.assertFalse(e.look_up(answer), "the same person should be looked up only once")
+        e.pool.shutdown()
+        self.assertTrue(asked and not any("Sample Storage" in q for q in asked))
+        self.assertEqual([(c["value"], c["who"], bool(c["note"])) for c in e.contacts(answer)],
+                         [("(555) 555-0142", "Example Fuel Company", True)])
+
     def test_browser_choice(self):
         old = dict(os.environ)
         try:

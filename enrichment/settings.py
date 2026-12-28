@@ -1,8 +1,8 @@
 """Every limit in one place. Loosen or tighten here; no other file needs to change."""
 
 # ---- Totals per lead -------------------------------------------------------
-MAX_SEARCHES = 40
-MAX_PAGES = 40             # pages that really opened
+MAX_SEARCHES = 42          # 40, plus 2 kept for looking up the main person by name
+MAX_PAGES = 43             # pages that really opened: 40, plus 3 for the main person
 MAX_FAILED_PAGES = 40      # failed attempts, counted separately
 RESULTS_PER_SEARCH = 20    # Serper charges 1 credit for every 10 results
 BASE_SEARCHES = 10         # how many of the ten standard searches to run
@@ -18,9 +18,10 @@ STEP_LIMITS = {
     "person": (3, 3),
     "contact": (8, 8),
     "gaps": (6, 6),
+    "by_name": (4, 6),     # two rounds, in case the chosen person changes
 }
 # Kept back so that early steps cannot use up what later steps need.
-RESERVE = {"status": (3, 3), "person": (2, 2), "contact": (5, 5)}
+RESERVE = {"status": (3, 3), "person": (2, 2), "contact": (5, 5), "by_name": (2, 3)}
 GAP_ROUNDS = 2             # extra rounds to fill gaps at the end
 
 # ---- Working in parallel (still one lead at a time) -------------------------

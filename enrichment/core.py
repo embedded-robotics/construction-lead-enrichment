@@ -56,11 +56,14 @@ class Budget:
         self.by_step = {}
         self._lock = threading.Lock()
 
-    def _allowed(self, step, which, used, total):
+    def _kept_back(self, step, which):
+        """What later steps still have a right to."""
         later = self.ORDER[self.ORDER.index(step) + 1:]
-        reserve = sum(S.RESERVE.get(x, (0, 0))[which] for x in later)
+        return sum(max(0, S.RESERVE.get(x, (0, 0))[which] - self.by_step.get(x, [0, 0])[which]) for x in later)
+
+    def _allowed(self, step, which, used, total):
         return (self.by_step.get(step, [0, 0])[which] < S.STEP_LIMITS[step][which]
-                and used < total - reserve)
+                and used < total - self._kept_back(step, which))
 
     def can_search(self, step):
         return self._allowed(step, 0, self.searches, S.MAX_SEARCHES)
@@ -72,10 +75,8 @@ class Budget:
         """How many more pages may start, when some are still loading."""
         if self.failed + 2 * waiting >= S.MAX_FAILED_PAGES:     # each page may fail twice
             return 0
-        later = self.ORDER[self.ORDER.index(step) + 1:]
-        reserve = sum(S.RESERVE.get(x, (0, 0))[1] for x in later)
         return max(0, min(S.STEP_LIMITS[step][1] - self.by_step.get(step, [0, 0])[1],
-                          S.MAX_PAGES - reserve - self.pages) - waiting)
+                          S.MAX_PAGES - self._kept_back(step, 1) - self.pages) - waiting)
 
     def spend(self, dollars, credits=0):
         with self._lock:                    # several searches and readings may finish together

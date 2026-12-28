@@ -72,6 +72,12 @@ def same_name(a, b):
     return bool(small) and small <= big and (len(small) > 1 or len(big) == 1)
 
 
+def name_inside(name, text):
+    """Where a name of two words or more starts inside a longer text, or -1."""
+    n, t = tokens(name), tokens(text)
+    return next((i for i in range(len(t) - len(n) + 1) if t[i:i + len(n)] == n), -1) if len(n) > 1 else -1
+
+
 class Enricher:
     def __init__(self, lead, search, pages, claude, budget, owner_note="", say=print):
         self.lead, self.search, self.pages, self.claude, self.budget = lead, search, pages, claude, budget
@@ -86,6 +92,7 @@ class Enricher:
         self.unread = set()        # pages that would not open
         self.previewed = set()
         self.targets = []          # names we are looking into
+        self.looked_up = []        # people searched for by name alone
 
     # ======================================================================
     def run(self):
@@ -125,6 +132,8 @@ class Enricher:
         self.step8_contact(who, self.answer())
         self.say("Step 9   Challenging the answer")
         answer = self.answer()
+        if self.look_up(answer):
+            answer = self.answer()
         for _ in range(S.GAP_ROUNDS):
             queries = [q for q in answer["next_searches"] if q.strip()][:3]
             if not answer["gaps"] or not queries or not self.budget.can_search("gaps"):
@@ -136,6 +145,8 @@ class Enricher:
                 break
             answer = self.answer()
         answer = self.answer(challenge=answer)
+        if self.look_up(answer):            # the last check chose someone else
+            answer["contacts"] = self.contacts(answer)
         self.say("Step 11  Writing the report")
         return self.pack(answer)
 
@@ -335,12 +346,20 @@ link says how well the main candidate (or, if there is none, the owner) is tied 
 - partly_proven: one fact only
 - unproven: nothing, or the facts disagree
 A law firm's or registered agent's address is not a link. Someone who only speaks for a company does not control it.
-people_behind: people tied to the candidate, the real company or the owner. Leave out government staff and the public.""",
+people_behind: people tied to the candidate, the real company or the owner. Leave out government staff and the public.
+Write each name as it appears in a fact: the name alone, with no notes, brackets, fact numbers or second name. Put doubts in the text fields. Only landowner may hold several names, separated by semicolons.""",
                               IDENTIFY_FORM)
-        for k in ("main_candidate", "real_company", "landowner", "applicant", "engineer"):
+        for k in ("main_candidate", "real_company", "applicant", "engineer"):
             got[k] = self.supported(got[k])
-        got["people_behind"] = [n for n in map(self.supported, got["people_behind"]) if n][:4]
+        owners = self.supported(got["landowner"], several=True).split("; ")
+        got["landowner"] = owners[0]
         got["focus"] = got["main_candidate"] or got["landowner"]
+        # An applicant who is not the main name is still worth following, and so is a second owner.
+        behind = []
+        for n in [got["applicant"], *map(self.supported, got["people_behind"]), *owners[1:]]:
+            if n and not any(same_name(n, x) for x in [got["focus"], *behind]):
+                behind.append(n)
+        got["people_behind"] = behind[:4]
         return got
 
     # ---- Step 5 -----------------------------------------------------------
@@ -388,7 +407,8 @@ people_behind: people tied to the candidate, the real company or the owner. Leav
     # ---- Step 8 -----------------------------------------------------------
     def step8_contact(self, who, answer):
         company = answer["real_company"] or who["real_company"] or who["focus"]
-        people = [p for p in (answer["contact_person"], answer["backup_person"]) if p]
+        people = [p for p in (answer["contact_person"], answer["backup_person"]) if p] or \
+                 [p for p in who["people_behind"] if self.is_person(p)][:1]
         self.targets = [n for n in dict.fromkeys([*people, company]) if n]
         if not self.targets:
             return
@@ -403,6 +423,26 @@ people_behind: people tied to the candidate, the real company or the owner. Leav
         q.append(f"{self.card['short_address']} {self.place} {self.card['use']} general contractor awarded")
         self.research("contact", q, "published business email and phone for " + ", ".join(self.targets)
                       + "; any company these people own or run; and the builder or general contractor they use")
+
+    def look_up(self, answer):
+        """Search for the main person by name alone, unless we already have their own professional contact.
+
+        Their pages rarely mention a small project company, so a search that includes it hides them.
+        """
+        p = answer["contact_person"]
+        if not p or any(same_name(p, x) for x in self.looked_up) or \
+                any(c["level"] == 1 for c in answer["contacts"]) or not self.budget.can_search("by_name"):
+            return False
+        self.say(f"         Looking up {p} by name")
+        self.looked_up.append(p)
+        self.targets = [p]
+        before = len(self.facts)
+        self.research("by_name", [f'"{p}" {self.place} company owner president', f'"{p}" {self.lead["state"]} email phone contact'],
+                      f"the company {p} owns, runs or works for, and a published business email or phone for {p} or that company")
+        return len(self.facts) > before
+
+    def is_person(self, name):
+        return any(f["kind"] == "person" and same_name(f["name"], name) for f in self.facts)
 
     # ---- Step 9 -----------------------------------------------------------
     def answer(self, challenge=None):
@@ -434,6 +474,7 @@ contact_authority_clear: true only if a fact shows the person owns, manages or r
 status: use the newest dated facts. approved_with_pending = main approval given, but something is still pending. active = moving, no main approval yet. unknown = no recent record.
 builder: "named" only if a fact names a contractor on this project; "likely" if the developer owns a construction company or used the same builder before.
 scores: project, company, person, build (will it be built). High, Medium, Low, Not found or Unknown, each with one short reason.
+Write each name as it appears in a fact: the name alone, with no notes, brackets, fact numbers or second name. Put doubts in the text fields. Only landowner may hold several names, separated by semicolons.
 evidence_for: up to five strongest facts, by number. evidence_against: weak points, conflicts and doubts, with a fact number, or 0 if no fact applies.
 rejected: other plausible names and why they were not chosen.
 gaps: only important things still missing that a search could fix. next_searches: up to three new web searches for those gaps, without repeating these: {[e['query'] for e in self.search_log][-14:]}""", ANSWER_FORM)
@@ -442,7 +483,7 @@ gaps: only important things still missing that a search could fix. next_searches
     def check(self, a):
         """Rules the code enforces, whatever the model said."""
         for k in ("developer", "real_company", "landowner", "applicant", "contact_person", "backup_person", "builder"):
-            a[k] = self.supported(a[k])
+            a[k] = self.supported(a[k], several=k == "landowner")
         if a["basis"] in ("owner_only", "none"):
             a["developer"] = ""
         elif not a["developer"]:
@@ -489,14 +530,24 @@ gaps: only important things still missing that a search could fix. next_searches
         a["contacts"] = self.contacts(a)
         return a
 
-    def supported(self, name):
-        """Keep a name only if a checked fact contains it."""
-        name = " ".join(str(name).split())
+    def supported(self, name, several=False):
+        """Keep a name only if a checked fact contains it, and drop any notes written around it."""
+        name = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", str(name)).split()).strip(" ,;:-")
         if not tokens(name):
             return ""
-        for f in self.facts:
-            if same_name(f.get("name", ""), name) or same_name(f.get("employer", ""), name):
-                return name
+        known = list(dict.fromkeys(n for f in self.facts for n in (f.get("name"), f.get("employer")) if n and tokens(n)))
+        if any(same_name(k, name) and len(tokens(name)) <= len(tokens(k)) for k in known):
+            return name
+        # Longer than any known name: a note, or several names in one. Keep the known names inside it.
+        inside = []
+        for k in sorted(known, key=lambda k: -len(tokens(k))):
+            if name_inside(k, name) >= 0 and not any(same_name(k, x) for x in inside):
+                inside.append(k)
+        inside.sort(key=lambda k: name_inside(k, name))
+        if inside:
+            return "; ".join(inside) if several else inside[0]
+        if any(same_name(k, name) for k in known):      # such as an added middle name
+            return name
         self.removed.append(f"{name}: no checked source names them")
         return ""
 
@@ -592,7 +643,7 @@ gaps: only important things still missing that a search could fix. next_searches
             out.append(self.results[r["url"]])
         return out
 
-    def label(self, looking_for, only=None):
+    def label(self, looking_for, only=None, about_names=False):
         """Ask the reader which results are worth opening. Reads titles and previews only."""
         todo = [r for r in (only if only is not None else self.results.values())
                 if "keep" not in r or only is not None and r["url"] not in self.tried]
@@ -601,10 +652,14 @@ gaps: only important things still missing that a search could fix. next_searches
         def ask(batch):
             rows = "\n".join(f"{n}. {r['title']} | {r['url']} | {r['date']} | {r['snippet'][:400]}"
                              for n, r in enumerate(batch, 1))
+            names = (f"\nNames we are looking into: {', '.join(self.targets)}. Also keep a page that seems to be about one of these "
+                     "people or companies in the same part of the country, even if it does not mention the project: their own "
+                     "company, its staff or contact page, a business profile or an article. Give these priority 3 or 4."
+                     ) if about_names and self.targets else ""
             return self.claude.ask(S.READ_MODEL, f"""TASK: LABEL
 {self.lead_text()}
 
-We are looking for: {looking_for}
+We are looking for: {looking_for}{names}
 For each search result below, using only its title, link and preview:
 - keep: true if it may be about that. False for another place, another project, a similar name elsewhere, or a general page. Watch for a same-name town, a different project on the same road, and older projects on the same site.
 - same_project: true only if it shows this site or road and also a detail of this project.
@@ -635,7 +690,7 @@ Return one entry for every result number.
         found = {}
         for results in self.search_all(step, list(dict.fromkeys(queries))):
             found.update({r["url"]: r for r in results})
-        self.label(focus, only=[r for r in found.values() if r["url"] not in self.tried])
+        self.label(focus, only=[r for r in found.values() if r["url"] not in self.tried], about_names=step != "status")
         self.open_best(step, lambda r: r.get("keep") and r["url"] in found, focus,
                        follow=lambda url: found.update({url: self.results[url]}))
         self.read_previews(focus)

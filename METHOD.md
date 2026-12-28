@@ -69,7 +69,7 @@ When you return to an earlier step, update its section and then redo only the la
 
 ## Search and page budget
 
-The total limits are **40 searches and 40 opened pages** per lead. These are limits, not targets.
+The total limits are **40 searches and 40 opened pages** per lead, plus 2 searches and 3 pages kept for looking up the main person by name (end of Step 8). These are limits, not targets.
 
 **Failed pages are counted separately** and do not use up the 40. A page has failed if it is blocked, shows an error or cannot be read. Try a failed page once more at most, then add it to "Not checked". Stop trying new pages after **20 failed attempts**.
 
@@ -567,6 +567,8 @@ Give the email one label:
 | Not found | None of these |
 
 A guessed email does not count as a contact found. Report it as an extra.
+
+**If no level 1 contact was found for the chosen person, look them up by name alone.** Leave the project company out of the search: `"[person]" [city] [state] company owner president` and `"[person]" [state] email phone contact`. A small project LLC rarely has a website, but the person often runs or works for another company that does. Keep pages about that person even if they do not mention the project, and note that the match needs confirming. Repeat once if Step 9 or 10 changes the person.
 
 ### 8b. Builder check
 

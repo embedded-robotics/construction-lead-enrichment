@@ -62,7 +62,7 @@ conda activate lead-enrichment      # in every new Terminal window
 python server.py
 ```
 
-Open http://127.0.0.1:8000, choose an Excel file, such as `input/leads.xlsx`, and press Start. Leads run one after another, and you can stop and continue at any time. A new lead takes about 10 to 20 minutes and costs up to about $0.70. Press Ctrl+C in Terminal to close the app.
+Open http://127.0.0.1:8000, choose an Excel file, such as `input/leads.xlsx`, and press Start. Leads run one after another, and you can stop and continue at any time. A new lead takes about 5 to 20 minutes and costs up to about $0.80. Press Ctrl+C in Terminal to close the app.
  Finished results stay on the page after a restart. Results made with `run.py` appear as "Earlier results".
 
 The app only answers on this computer. It has no login, so don't put it on a public server as it is.
