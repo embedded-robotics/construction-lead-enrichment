@@ -1,0 +1,14 @@
+anthropic>=2.0
+beautifulsoup4
+fastapi
+httpx
+lxml
+openpyxl
+pillow
+playwright
+pymupdf
+pytesseract
+python-dotenv
+python-multipart
+requests
+uvicorn

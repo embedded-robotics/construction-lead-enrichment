@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# This project
+.DS_Store
+node_modules/
+output/runs/
+# The built pages are needed to run the app without Node.js
+!frontend/dist/

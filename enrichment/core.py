@@ -1,0 +1,75 @@
+"""Shared pieces: errors, the cache and the budget."""
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+from . import settings as S
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = Path(os.getenv("LEAD_CACHE_DIR", ROOT / ".cache"))
+
+
+class SetupError(Exception):
+    """Something the user must fix, such as a missing or rejected key."""
+
+
+class PageError(Exception):
+    """A page that could not be read."""
+
+    def __init__(self, reason, final=False, refused=False):
+        super().__init__(reason)
+        self.refused = refused              # True: the site does not let us in
+        self.final = final or refused       # True: trying again would not help
+
+
+def _file(kind, key):
+    folder = CACHE / kind
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / (hashlib.sha256(key.encode()).hexdigest()[:32] + ".json")
+
+
+def cached(kind, key):
+    f = _file(kind, key)
+    if not f.exists() or time.time() - f.stat().st_mtime > S.CACHE_DAYS * 86400:
+        return None
+    try:
+        return json.loads(f.read_text("utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
+def store(kind, key, value):
+    _file(kind, key).write_text(json.dumps(value, ensure_ascii=False), "utf-8")
+
+
+class Budget:
+    """Counts searches and pages, and protects what later steps need."""
+
+    ORDER = list(S.STEP_LIMITS)
+
+    def __init__(self):
+        self.searches = self.pages = self.failed = self.credits = 0
+        self.cost = 0.0
+        self.by_step = {}
+
+    def _allowed(self, step, which, used, total):
+        later = self.ORDER[self.ORDER.index(step) + 1:]
+        reserve = sum(S.RESERVE.get(x, (0, 0))[which] for x in later)
+        return (self.by_step.get(step, [0, 0])[which] < S.STEP_LIMITS[step][which]
+                and used < total - reserve)
+
+    def can_search(self, step):
+        return self._allowed(step, 0, self.searches, S.MAX_SEARCHES)
+
+    def can_open(self, step):
+        return self.failed < S.MAX_FAILED_PAGES and self._allowed(step, 1, self.pages, S.MAX_PAGES)
+
+    def searched(self, step):
+        self.searches += 1
+        self.by_step.setdefault(step, [0, 0])[0] += 1
+
+    def opened(self, step):
+        self.pages += 1
+        self.by_step.setdefault(step, [0, 0])[1] += 1

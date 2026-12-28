@@ -1,0 +1,1960 @@
+{
+ "lead": {
+  "number": "4",
+  "project": "Allen Road Self Service Storage Facility",
+  "address": "4325 Allen Rd",
+  "city": "Stow",
+  "state": "OH",
+  "zip": "44224",
+  "description": "Storage facility, 12,000 sq ft"
+ },
+ "card": {
+  "county": "Summit",
+  "road_name": "Allen Road",
+  "street_number": "4325",
+  "use": "self-service storage facility",
+  "size_or_units": "12,000 sq ft",
+  "short_address": "4325 Allen Road"
+ },
+ "answer": {
+  "developer": "Evan VanDeusen",
+  "basis": "applicant",
+  "real_company": "",
+  "link": "not_needed",
+  "landowner": "4325 Allen Road LLC",
+  "applicant": "Evan VanDeusen",
+  "contact_person": "Evan VanDeusen",
+  "contact_role": "Applicant",
+  "contact_why": "He is the only individual named in the project records, as applicant. No fact shows he manages construction, controls the landowner LLC or acts for another party.",
+  "contact_authority_clear": false,
+  "backup_person": "",
+  "backup_role": "",
+  "status": "active",
+  "status_text": "Application PC-26-29 for conditional use was submitted 2026-10-27 and listed for the 2026-12-08 Planning Commission meeting. The facts show no decision.",
+  "next_date": "",
+  "ownership_change": "",
+  "builder": "",
+  "builder_level": "none_found",
+  "scores": {
+   "project": {
+    "score": "High",
+    "reason": "The city agenda and staff report tie a self service storage application to this address."
+   },
+   "company": {
+    "score": "Not found",
+    "reason": "No development company is named, and nothing ties the applicant to the landowner LLC."
+   },
+   "person": {
+    "score": "Medium",
+    "reason": "Official records name him as applicant, but his authority over construction is not shown."
+   },
+   "build": {
+    "score": "Unknown",
+    "reason": "The facts show no Planning Commission decision, building permit or contractor."
+   }
+  },
+  "evidence_for": [
+   {
+    "claim": "The city agenda names Evan VanDeusen as applicant.",
+    "fact": 1
+   },
+   {
+    "claim": "The official staff report packet also names Evan VanDeusen as applicant.",
+    "fact": 6
+   },
+   {
+    "claim": "Evan VanDeusen signed the application authorization on 2026-10-27.",
+    "fact": 9
+   },
+   {
+    "claim": "The agenda lists a conditional use request for a self service storage facility at 4325 Allen Road.",
+    "fact": 3
+   },
+   {
+    "claim": "The staff report lists 4325 Allen Road LLC as landowner, separately from the applicant.",
+    "fact": 7
+   }
+  ],
+  "evidence_against": [
+   {
+    "claim": "Search previews show a real estate agent with the same name. If this is the applicant, he could be acting for a buyer or owner, but neither point is confirmed.",
+    "fact": 33
+   },
+   {
+    "claim": "The landowner is a separate LLC, and no fact names who controls it or links it to the applicant.",
+    "fact": 2
+   },
+   {
+    "claim": "No fact shows the outcome of the 2026-12-08 meeting, so approval, refusal or postponement is unknown.",
+    "fact": 0
+   },
+   {
+    "claim": "No phone or email for the applicant is tied to this project. Real estate profile numbers are only name matches.",
+    "fact": 0
+   },
+   {
+    "claim": "The facts do not confirm the stated 12,000 sq ft size.",
+    "fact": 0
+   }
+  ],
+  "rejected": [
+   {
+    "name": "4325 Allen Road LLC",
+    "reason": "Shown as landowner, with no fact that it is buying, building or developing."
+   },
+   {
+    "name": "Howard Hanna Real Estate Services",
+    "reason": "Connected only to a real estate agent with the applicant's name, not to this project."
+   },
+   {
+    "name": "Adam Froman (Green Oasis)",
+    "reason": "Applicant on a 2025 agenda, with no fact tying him to this project."
+   },
+   {
+    "name": "John Congrove",
+    "reason": "Applicant for a different project at 4670 Allen Road."
+   }
+  ],
+  "gaps": [
+   "real_company",
+   "person",
+   "contact",
+   "status"
+  ],
+  "next_searches": [
+   "Stow City Council 2026 2027 4325 Allen Road storage conditional use legislation",
+   "Stow Planning Commission January 2027 agenda minutes 4325 Allen Road storage continued",
+   "\"4325 Allen Road LLC\" manager OR member deed OR mortgage Summit County"
+  ],
+  "contacts": [
+   {
+    "value": "(440) 934-0966",
+    "kind": "phone",
+    "who": "Evan VanDeusen",
+    "level": 1,
+    "note": "the page does not mention this project, so confirm it is the same person; seen only in a search preview",
+    "url": "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "date": ""
+   },
+   {
+    "value": "(330) 523-9156",
+    "kind": "phone",
+    "who": "Evan VanDeusen",
+    "level": 1,
+    "note": "the page does not mention this project, so confirm it is the same person; seen only in a search preview",
+    "url": "https://evanvandeusen.howardhanna.com/",
+    "date": ""
+   },
+   {
+    "value": "(440) 517-4326",
+    "kind": "phone",
+    "who": "Evan VanDeusen",
+    "level": 1,
+    "note": "the page does not mention this project, so confirm it is the same person; seen only in a search preview",
+    "url": "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "date": ""
+   }
+  ]
+ },
+ "documents": [
+  {
+   "url": "https://hmd-wp.go-vip.net/wp-content/uploads/2026/10/2026-US-FDD-Hampton.pdf",
+   "title": "FRANCHISE DISCLOSURE DOCUMENT HILTON ...",
+   "doc_type": "other",
+   "date": "2026-03-30",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "title": "Planning Commission Agenda",
+   "doc_type": "agenda",
+   "date": "2026-12-08",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "quote": "P.C. 2026-029 - 4325 Allen Road - Conditional Use for Self Service Storage Facility",
+   "preview": false
+  },
+  {
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "title": "PC-2026-029 - Complete Packet",
+   "doc_type": "staff_report",
+   "date": "2026-12-08",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "quote": "Requesting approval of Conditional Use for Self Service Storage Facility per section 1104.04(d)(10)",
+   "preview": false
+  },
+  {
+   "url": "https://www.crexi.com/properties/1937371/ohio-allen-road-land",
+   "title": "Allen Road, Stow, OH 44224 For Sale - Land",
+   "doc_type": "listing",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://www.funinstow.com/AgendaCenter/ViewFile/Agenda/_01142025-704",
+   "title": "Planning Commission Agenda",
+   "doc_type": "agenda",
+   "date": "2025-01-14",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "title": "Planning Commission Agenda",
+   "doc_type": "agenda",
+   "date": "2025-12-09",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+   "title": "Planning Commission",
+   "doc_type": "minutes",
+   "date": "2026-03-24",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "title": "Planning Commission Agenda",
+   "doc_type": "agenda",
+   "date": "2026-10-13",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/",
+   "title": "Planning Commission Regular Meeting Materials",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+   "title": "Storage Units In Stow, OH | Allen Road Storage",
+   "doc_type": "company_site",
+   "date": "",
+   "grade": "B",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://storageatlas.co/ohio/stow/allen-road-storage-stow/",
+   "title": "Allen Road Storage | Self Storage in Stow, OH | From $300/mo",
+   "doc_type": "directory",
+   "date": "2026-02",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf",
+   "title": "6:00 PM - Cloudfront.net",
+   "doc_type": "agenda",
+   "date": "2024-04-09",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+   "title": "PLANNING COMMISSION STAFF REPORT",
+   "doc_type": "staff_report",
+   "date": "2026-12-08",
+   "grade": "C",
+   "same_site": true,
+   "same_project": false,
+   "quote": "Location: 4325 Allen Rd.",
+   "preview": true
+  },
+  {
+   "url": "https://d3n9y02raazwpg.cloudfront.net/stowohio/fd7d23b4-c173-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1789073586.pdf",
+   "title": "City Council - Cloudfront.net",
+   "doc_type": "agenda",
+   "date": "2026-09-10",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": false
+  },
+  {
+   "url": "https://ohiorecord.org/stow/issues/self-storage-use-variance-on-fishcreek-road",
+   "title": "Self-storage use variance on Fishcreek Road - Ohio Record",
+   "doc_type": "news",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+   "title": "Evan VanDeusen",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://evanvandeusen.howardhanna.com/",
+   "title": "Evan VanDeusen | Avon, OH REALTOR®",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan",
+   "title": "Evan Joseph Vandeusen, Age 29, Hinckley, OH",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+   "title": "Evan Vandeusen - Avon, OH Real Estate Agent",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+   "title": "Evan VanDeusen | Real Estate Agent in Avon, OH",
+   "doc_type": "listing",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.experience.com/reviews/evan-14277963",
+   "title": "Evan Vandeusen in Avon, OH - Real Estate Agent",
+   "doc_type": "directory",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  },
+  {
+   "url": "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+   "title": "Evan VanDeusen - Real Estate & Properties For Sale",
+   "doc_type": "listing",
+   "date": "",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "quote": "",
+   "preview": true
+  }
+ ],
+ "facts": [
+  {
+   "id": 1,
+   "kind": "person",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Evan VanDeusen",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "",
+   "quote": "Evan VanDeusen"
+  },
+  {
+   "id": 2,
+   "kind": "company",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "4325 Allen Road LLC",
+   "role": "landowner",
+   "job_title": "",
+   "employer": "",
+   "quote": "4325 Allen Road LLC"
+  },
+  {
+   "id": 3,
+   "kind": "event",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "agenda",
+   "preview": false,
+   "when": "2026-12-08",
+   "what": "Planning Commission meeting to consider Conditional Use for Self Service Storage Facility (P.C. 2026-029)",
+   "quote": "P.C. 2026-029 - 4325 Allen Road - Conditional Use for Self Service Storage Facility"
+  },
+  {
+   "id": 4,
+   "kind": "contact",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "agenda",
+   "preview": false,
+   "belongs_to": "City of Stow Planning & Development Department",
+   "kind_of": "email",
+   "value": "Planning_Department@stowohio.gov",
+   "use": "company_general",
+   "quote": "Planning_Department@stowohio.gov"
+  },
+  {
+   "id": 5,
+   "kind": "contact",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "agenda",
+   "preview": false,
+   "belongs_to": "City of Stow Planning & Development Department",
+   "kind_of": "phone",
+   "value": "(330) 689-2812",
+   "use": "company_general",
+   "quote": "(330) 689-2812"
+  },
+  {
+   "id": 6,
+   "kind": "person",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "name": "Evan VanDeusen",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "",
+   "quote": "Evan VanDeusen"
+  },
+  {
+   "id": 7,
+   "kind": "company",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "name": "4325 Allen Road LLC",
+   "role": "landowner",
+   "job_title": "",
+   "employer": "",
+   "quote": "4325 Allen Road LLC"
+  },
+  {
+   "id": 8,
+   "kind": "event",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "when": "2026-10-27",
+   "what": "Planning Commission application PC-26-29 submitted",
+   "quote": "Submitted On: 10/27/2026"
+  },
+  {
+   "id": 9,
+   "kind": "event",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "when": "2026-10-27",
+   "what": "Evan VanDeusen signed the application authorization",
+   "quote": "Oct 27, 2026"
+  },
+  {
+   "id": 10,
+   "kind": "event",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "when": "2026-12-02",
+   "what": "Planning Commission application record dated",
+   "quote": "December 2, 2026"
+  },
+  {
+   "id": 11,
+   "kind": "event",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "when": "2026-12-08",
+   "what": "Planning Commission staff report dated for Application #PC-26-29",
+   "quote": "December 8, 2026"
+  },
+  {
+   "id": 12,
+   "kind": "contact",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "grade": "A",
+   "same_site": true,
+   "same_project": true,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": false,
+   "belongs_to": "Department of Planning & Development",
+   "kind_of": "phone",
+   "value": "330-689-2812",
+   "use": "company_general",
+   "quote": "330-689-2812"
+  },
+  {
+   "id": 13,
+   "kind": "person",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Adam Froman",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "Green Oasis",
+   "quote": "Applicant:           Adam Froman, Green Oasis"
+  },
+  {
+   "id": 14,
+   "kind": "company",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Key Seasons, LLC",
+   "role": "landowner",
+   "job_title": "",
+   "employer": "",
+   "quote": "Owner:                Key Seasons, LLC"
+  },
+  {
+   "id": 15,
+   "kind": "person",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Jessica Odenweller",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "",
+   "quote": "Applicant:           Jessica Odenweller"
+  },
+  {
+   "id": 16,
+   "kind": "company",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Mendota Properties LLC",
+   "role": "landowner",
+   "job_title": "",
+   "employer": "",
+   "quote": "Owner:                Mendota Properties LLC"
+  },
+  {
+   "id": 17,
+   "kind": "event",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "when": "2025-12-09",
+   "what": "Planning Commission meeting agenda item: P.C. 2025-029 site plan approval and setback variance for 816 Seasons Road",
+   "quote": "P.C. 2025-029 - 816 Seasons Road - Site Plan Approval / Setback Variance"
+  },
+  {
+   "id": 18,
+   "kind": "event",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2025-12-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "when": "2025-12-09",
+   "what": "Planning Commission meeting agenda item: P.C. 2025-036 zoning map amendment for 3625 Marsh Road",
+   "quote": "P.C. 2025-036 - 3625 Marsh Road - Zoning Map Amendment"
+  },
+  {
+   "id": 19,
+   "kind": "person",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2026-10-13",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "John Congrove",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "",
+   "quote": "Applicant: John Congrove"
+  },
+  {
+   "id": 20,
+   "kind": "company",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2026-10-13",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Linn Station 001, LLC",
+   "role": "landowner",
+   "job_title": "",
+   "employer": "",
+   "quote": "Owner: Linn Station 001, LLC"
+  },
+  {
+   "id": 21,
+   "kind": "event",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2026-10-13",
+   "doc_type": "agenda",
+   "preview": false,
+   "when": "2026-10-13",
+   "what": "Planning Commission meeting; P.C. 2026-023 Conditional Use request for Indoor Sports Training Facility at 4670 Allen Road",
+   "quote": "OCTOBER 13, 2026"
+  },
+  {
+   "id": 22,
+   "kind": "contact",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2026-10-13",
+   "doc_type": "agenda",
+   "preview": false,
+   "belongs_to": "Planning Department",
+   "kind_of": "email",
+   "value": "Planning_Department@stowohio.gov",
+   "use": "company_general",
+   "quote": "Planning_Department@stowohio.gov"
+  },
+  {
+   "id": 23,
+   "kind": "contact",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2026-10-13",
+   "doc_type": "agenda",
+   "preview": false,
+   "belongs_to": "Planning & Development Department",
+   "kind_of": "phone",
+   "value": "(330) 689-2812",
+   "use": "company_general",
+   "quote": "(330) 689-2812"
+  },
+  {
+   "id": 24,
+   "kind": "person",
+   "url": "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf",
+   "grade": "A",
+   "same_site": false,
+   "same_project": false,
+   "date": "2024-04-09",
+   "doc_type": "agenda",
+   "preview": false,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "",
+   "employer": "",
+   "quote": "Mr. Wagner swore in Evan VanDeusen"
+  },
+  {
+   "id": 25,
+   "kind": "person",
+   "url": "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+   "grade": "C",
+   "same_site": true,
+   "same_project": false,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "applicant",
+   "job_title": "",
+   "employer": "",
+   "quote": "Applicant: Evan VanDeusen."
+  },
+  {
+   "id": 26,
+   "kind": "company",
+   "url": "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+   "grade": "C",
+   "same_site": true,
+   "same_project": false,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": true,
+   "name": "4325 Allen Road LLC",
+   "role": "other",
+   "job_title": "",
+   "employer": "",
+   "quote": "4325 Allen Road LLC."
+  },
+  {
+   "id": 27,
+   "kind": "event",
+   "url": "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+   "grade": "C",
+   "same_site": true,
+   "same_project": false,
+   "date": "2026-12-08",
+   "doc_type": "staff_report",
+   "preview": true,
+   "when": "2026-12-08",
+   "what": "Planning Commission staff report dated for Application #PC-26-29",
+   "quote": "PLANNING COMMISSION. STAFF REPORT. December 8, 2026. Application #PC-26-29."
+  },
+  {
+   "id": 28,
+   "kind": "person",
+   "url": "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "real estate agent",
+   "employer": "",
+   "quote": "Avon, OH real estate agent Evan VanDeusen"
+  },
+  {
+   "id": 29,
+   "kind": "contact",
+   "url": "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "belongs_to": "Evan VanDeusen",
+   "kind_of": "phone",
+   "value": "(440) 934-0966",
+   "use": "work",
+   "quote": "(440) 934-0966"
+  },
+  {
+   "id": 30,
+   "kind": "person",
+   "url": "https://evanvandeusen.howardhanna.com/",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "Sales Associate",
+   "employer": "",
+   "quote": "Evan VanDeusen. Sales Associate."
+  },
+  {
+   "id": 31,
+   "kind": "contact",
+   "url": "https://evanvandeusen.howardhanna.com/",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "belongs_to": "Evan VanDeusen",
+   "kind_of": "phone",
+   "value": "(330) 523-9156",
+   "use": "work",
+   "quote": "(330) 523-9156"
+  },
+  {
+   "id": 32,
+   "kind": "person",
+   "url": "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "name": "Evan Vandeusen",
+   "role": "other",
+   "job_title": "Real Estate Agent",
+   "employer": "",
+   "quote": "Evan Vandeusen - Avon, OH Real Estate Agent"
+  },
+  {
+   "id": 33,
+   "kind": "person",
+   "url": "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "listing",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "Real Estate Agent",
+   "employer": "Howard Hanna",
+   "quote": "Evan VanDeusen works out of Howard Hanna's office"
+  },
+  {
+   "id": 34,
+   "kind": "contact",
+   "url": "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "listing",
+   "preview": true,
+   "belongs_to": "Evan VanDeusen",
+   "kind_of": "phone",
+   "value": "(440) 517-4326",
+   "use": "work",
+   "quote": "(440) 517-4326"
+  },
+  {
+   "id": 35,
+   "kind": "person",
+   "url": "https://www.experience.com/reviews/evan-14277963",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "Realtor",
+   "employer": "Howard Hanna Real Estate Services",
+   "quote": "Evan VanDeusen is a dedicated Realtor with Howard Hanna Real Estate Services"
+  },
+  {
+   "id": 36,
+   "kind": "company",
+   "url": "https://www.experience.com/reviews/evan-14277963",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "name": "Howard Hanna Real Estate Services",
+   "role": "other",
+   "job_title": "",
+   "employer": "",
+   "quote": "Evan VanDeusen is a dedicated Realtor with Howard Hanna Real Estate Services"
+  },
+  {
+   "id": 37,
+   "kind": "contact",
+   "url": "https://www.experience.com/reviews/evan-14277963",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "directory",
+   "preview": true,
+   "belongs_to": "Evan VanDeusen",
+   "kind_of": "phone",
+   "value": "(330) 523-9156",
+   "use": "personal",
+   "quote": "(330) 523-9156"
+  },
+  {
+   "id": 38,
+   "kind": "person",
+   "url": "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+   "grade": "C",
+   "same_site": false,
+   "same_project": false,
+   "date": "",
+   "doc_type": "listing",
+   "preview": true,
+   "name": "Evan VanDeusen",
+   "role": "other",
+   "job_title": "",
+   "employer": "",
+   "quote": "Evan VanDeusen has on the market right now"
+  }
+ ],
+ "searches": [
+  {
+   "n": 1,
+   "step": "search",
+   "query": "4325 Allen Road Stow OH planning commission self-service storage facility",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+    "https://www.funinstow.com/AgendaCenter/ViewFile/Agenda/_01142025-704",
+    "https://mccmeetingspublic.blob.core.usgovcloudapi.net/frnklnoh-meet-ac3fa9193bdb496ab4d81c419cb0644d/ITEM-Attachment-001-40cdd885fd0140239c44a2ba17089a3b.pdf",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/d4aba4d443745eb03b3f47fa5e4711620.html",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/242e8570-2f8e-11ed-8da8-0050569183fa-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1668090775.pdf",
+    "https://www.storable.com/resources/self-storage-zoning/",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+    "https://www.facebook.com/groups/873330176038488/posts/7756596907711746/",
+    "https://ksrevisor.gov/statutes/chapters/ch25/025_043_0025.html",
+    "https://github.com/mezz/JustEnoughItems/issues/4325",
+    "https://www.sandvik.coromant.com/en-us/product-details?c=LNUX%2019%2019%2040-PF%20%20%20%204325",
+    "https://www.tilsatec-na.com/products/58-4325-medium-weight-cut-level-a4-glove-with-a-microfoam-nitrile-palm-coating?srsltid=AY6E962UiiXmsN44OijlZrEuaAtmhcuG8NGneAFShDb66KrUDpNuizke",
+    "https://na.prysmian.com/product-center/electrification/frep-cable-spec-4325",
+    "https://8020.net/4325.html?srsltid=AY6E962RfjzsC1eYIC2tTwRMY3Q_9U0zU8s6Yh6ppHcyxFu5cegiGAst",
+    "https://www.jettools.com/puc-43x25-resin-utility-cart",
+    "https://www.sandvik.coromant.com/en-us/product-details?c=DCMT%2011%20T3%2002-PF%20%20%20%204325",
+    "https://www.tilsatec-na.com/products/55-4325-light-weight-cut-level-a4-glove-with-a-microfoam-nitrile-palm-coating?srsltid=AY6E963jOjmFeBgWmUQmjEwQwxGcS5G2OJnEQvjSZo33ZMl2DykiAfJd",
+    "https://www.jettools.com/puc-4325-resin-utility-cart-plus-load-n-lock-security-cart-system"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+    "https://www.funinstow.com/AgendaCenter/ViewFile/Agenda/_01142025-704",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 2,
+   "step": "search",
+   "query": "Allen Road Self Service Storage Facility Stow OH applicant owner site plan",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/b1566205-cae3-11f0-a7da-005056a89546-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1792774297.pdf",
+    "https://ohiobuys.ohio.gov/bare.aspx/en/fil/download_public/2d03d61b-cf44-41d9-805d-5f791f5d1e7a?file_context[containerUrl]=%2Frfp%2Frfp_info_extranet%2F57695%2F",
+    "https://stowohio.granicus.com/MetaViewer.php?view_id=&clip_id=129&meta_id=13222",
+    "https://codelibrary.amlegal.com/codes/stow/latest/stow_oh/0-0-0-49763",
+    "https://www.zoneomics.com/code/stow-OH/chapter_4",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_10132026-964",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/9c116882-a049-11ef-ab4b-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1754316045.pdf",
+    "https://www.loopnet.com/Listing/4637-Allen-Rd-Stow-OH/40525813/",
+    "https://www.youtube.com/watch?v=06x3ZhwrrwA",
+    "https://codelibrary.amlegal.com/codes/stow/latest/overview",
+    "https://dep.nj.gov/parksandforests/state-park/stow-creek-state-park/",
+    "https://gov.georgia.gov/press-releases/2025-08-21/gov-kemp-stow-group-create-200-jobs-gordon-county",
+    "https://www.youtube.com/watch?v=NoFiYOqnC4o",
+    "https://www.reddit.com/r/dndnext/comments/7o0n5s/dual_wielder_feat_can_i_draw_and_stow_a_weapon_as/",
+    "https://www.stow-ma.gov/290/Health-DepartmentBOH",
+    "https://www.hydrapak.com/products/stow%E2%84%A2-500ml?srsltid=AY6E9622ClFb6QBARWcGh8CFQKiks36CNmT35jQ9exbVYPXYLwbF_h5v",
+    "https://ais-inc.com/product/stow",
+    "https://medium.com/@waterkip/managing-my-dotfiles-with-gnu-stow-262d2540a866"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 3,
+   "step": "search",
+   "query": "4325 Allen Road Stow OH self-service storage facility 2026 minutes agenda",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://www.smfschools.org/board-of-education/meetingsagendasminutes",
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://www.sparefoot.com/Stow-OH-self-storage.html",
+    "https://www.thestowamp.com/AgendaCenter/Records-Commission-13/?",
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/7b20163ef1e7b2abe06e68103b80450e0.html",
+    "https://www.selfstorage.com/self-storage/ohio/stow/",
+    "https://go.boarddocs.com/oh/smfcsd/Board.nsf/goto?open&id=DZGP6T63239C",
+    "https://ncua.gov/support-services/central-liquidity-facility",
+    "https://www.eif.org/equity-products/all/investeu-defence-equity-facility",
+    "https://lnf.engin.umich.edu/",
+    "https://www.globalfinancingfacility.org/",
+    "https://doccs.ny.gov/location/adirondack-correctional-facility",
+    "https://www.imf.org/en/about/factsheets/sheets/2023/resilience-sustainability-facility-rsf",
+    "https://arm.gov/",
+    "https://www.ccrif.org/home?language_content_entity=en",
+    "https://enlargement.ec.europa.eu/funding-technical-assistance/ukraine-facility_en",
+    "https://www.ga.com/magnetic-fusion/diii-d"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 4,
+   "step": "search",
+   "query": "Allen Road Stow OH self-service storage facility proposed",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://www.facebook.com/groups/1292833435002904/posts/2204746237144948/",
+    "https://www.crexi.com/properties/1937371/ohio-allen-road-land",
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/3977700/PC-26-6_Complete_Packet.pdf?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMIBEERMVA%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T011351Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=651c602761b9c8e8fe46c5e6e2d2cbd6eb1489677c1d468f1cb3b61e95a71317",
+    "https://storageatlas.co/ohio/stow/allen-road-storage-stow/",
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+    "https://loismedia.sfo3.digitaloceanspaces.com/files/JSON:Resimplifi:NSR/246035a1-c18b-49d2-8177-10858f156ff3-0/e1c34514e06061c4530b31a43ee22c4d.pdf",
+    "https://www.facebook.com/WKRCTV/videos/a-proposed-battery-storage-facility-in-a-tri-state-county-is-drawing-growing-opp/1439082101309588/",
+    "https://www.akron.com/articles/proposed-project-would-bring-retail-office-storage-units-to-south-main-street/",
+    "https://cpl.org/wp-content/uploads/board/MINUTES-JAN-BOARD-MTG-2025-ORG-MTG.pdf",
+    "https://issuu.com/mrej/docs/northeast_ohio_properties_october_2_e171239ca87aa8",
+    "https://publicrecords.cityofallen.org/WebLink/DocView.aspx?id=302164&dbid=0&repo=Allen",
+    "https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol51/51-9/51_9_not.pdf",
+    "https://realmo.com/warehouses/for-sale/oh/summit-county/?page=2",
+    "https://core.ac.uk/download/511934106.pdf",
+    "https://carmelpinecone.com/251226PC.pdf",
+    "https://www.cachecounty.gov/assets/meetings/countycouncil/2023/Media/05-09-2023%20AMENDED%20MEDIA%20PACKET%202.pdf",
+    "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t13-%28v11%29-2010-pdf.pdf",
+    "https://www.govinfo.gov/content/pkg/FR-1973-10-15/pdf/FR-1973-10-15.pdf"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://www.facebook.com/groups/1292833435002904/posts/2204746237144948/",
+    "https://www.crexi.com/properties/1937371/ohio-allen-road-land",
+    "https://storageatlas.co/ohio/stow/allen-road-storage-stow/",
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+    "https://loismedia.sfo3.digitaloceanspaces.com/files/JSON:Resimplifi:NSR/246035a1-c18b-49d2-8177-10858f156ff3-0/e1c34514e06061c4530b31a43ee22c4d.pdf"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 5,
+   "step": "search",
+   "query": "Allen Road Stow OH self-service storage facility special use permit conditional use variance",
+   "urls": [
+    "https://codelibrary.amlegal.com/codes/stow/latest/stow_oh/0-0-0-49803",
+    "https://mccmeetingspublic.blob.core.usgovcloudapi.net/frnklnoh-meet-ac3fa9193bdb496ab4d81c419cb0644d/ITEM-Attachment-001-40cdd885fd0140239c44a2ba17089a3b.pdf",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/c3212e9e-c3b9-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1793381025.pdf",
+    "https://www.cityofavon.com/DocumentCenter/View/6738/Ordinance-No-86-20-VAULT-STORAGE-LLC---SUP-Storage",
+    "https://www.stowohio.gov/DocumentCenter/View/13313/Temporary-Activity-Regulations",
+    "https://www.limaohio.gov/DocumentCenter/View/9838/Special-Use-Permit-Petition?bidId=",
+    "https://stowohio.granicus.com/MetaViewer.php?view_id=5&clip_id=729&meta_id=81006",
+    "https://www.zoneomics.com/code/stow-OH/chapter_4",
+    "https://www.plotzy.ai/site-selection/self-storage",
+    "https://a16z.com/avoiding-death-on-the-yellow-brick-road/",
+    "https://greenfdc.org/countries-of-the-belt-and-road-initiative-bri/",
+    "https://paulgraham.com/road.html",
+    "https://unece.org/united-nations-special-envoy-road-safety",
+    "https://mdotjboss.state.mi.us/stdplan/englishroadmanual.htm",
+    "https://www.roadamerica.com/?srsltid=AY6E961Bbo3tIplGI3a-kpMLYm5ZaY8wpw84pdQGPK7TLyuWs8jT-u5x",
+    "https://www.instagram.com/florence.road/?hl=en",
+    "https://www.aiddata.org/publications/belt-and-road-reboot",
+    "https://www.ilr.cornell.edu/high-road-fellowship/high-road-buffalo",
+    "https://roads.dot.ca.gov/"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 6,
+   "step": "search",
+   "query": "Allen Road Stow OH rezoning land development plan site plan",
+   "urls": [
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://loismedia.sfo3.digitaloceanspaces.com/files/JSON:Resimplifi:NSR/246035a1-c18b-49d2-8177-10858f156ff3-0/e1c34514e06061c4530b31a43ee22c4d.pdf",
+    "https://experience.arcgis.com/experience/31a71e987dc24baa8717dced28e8f933",
+    "https://www.zoneomics.com/zoning-maps/ohio/stow/4330-ALLEN-RD-Stow-OH-44224--1032/41.186183/-81.475554",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/8377d615-03f0-11ef-b231-0050569183fa-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1717435137.pdf",
+    "https://www.crexi.com/properties/1937371/ohio-allen-road-land",
+    "https://www.stowohio.gov/190/Planning-Development",
+    "https://transportation.house.gov/subcommittees/subcommittee/?ID=107419",
+    "https://www.wbcsd.org/",
+    "https://www.oecd.org/en/about/committees/development-assistance-committee.html",
+    "https://ideas.repec.org/s/eee/wdevel.html",
+    "https://learningpolicyinstitute.org/product/effective-teacher-professional-development-report",
+    "https://tom.preston-werner.com/2010/08/23/readme-driven-development",
+    "https://www.unesco.org/en/sustainable-development/education",
+    "https://www.youtube.com/watch?v=6VCdJyOAQYM",
+    "https://www.un.org/sustainabledevelopment/development-agenda-retired/",
+    "https://www.michigan.gov/mshda/pathway-to-housing"
+   ],
+   "useful": [
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://loismedia.sfo3.digitaloceanspaces.com/files/JSON:Resimplifi:NSR/246035a1-c18b-49d2-8177-10858f156ff3-0/e1c34514e06061c4530b31a43ee22c4d.pdf",
+    "https://www.crexi.com/properties/1937371/ohio-allen-road-land"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 7,
+   "step": "search",
+   "query": "Allen Road Summit County OH self-service storage facility planning zoning",
+   "urls": [
+    "https://co.summitoh.net/departments/Sanitary-Sewer-Services.html",
+    "https://www.scph.org/sites/default/files/editor/EH/FOOD/Plan%20Review%20App%202025.pdf",
+    "https://codelibrary.amlegal.com/codes/munroefalls/latest/munroefalls_oh/0-0-0-12085",
+    "https://www.springfieldtownship.us/Faq.aspx?QID=64",
+    "https://www.akronohio.gov/departments/service/engineering_bureau/plans_permits.php",
+    "https://mccmeetingspublic.blob.core.usgovcloudapi.net/frnklnoh-meet-ac3fa9193bdb496ab4d81c419cb0644d/ITEM-Attachment-001-40cdd885fd0140239c44a2ba17089a3b.pdf",
+    "https://www.tallmadgeoh.gov/AgendaCenter/ViewFile/Minutes/_03042021-906",
+    "https://www.lacrpc.com/182/Comprehensive-Planning-Land-Use-Zoning",
+    "https://villageofsilverlake.com/government/public-officials/planning-and-zoning-department/",
+    "https://experience.arcgis.com/experience/752c7d5a426349d4afac5822d66ad26c",
+    "https://www.storable.com/resources/self-storage-zoning/",
+    "https://www.co.shelby.oh.us/DocumentCenter/View/1072/Salem-Township-Zoning-Regulations",
+    "https://irp.cdn-website.com/83d949c5/files/uploaded/22-2024_-_Ord_amending_sections_1359-02_f3__1359-04_and_1359-06_of_Chapter_1359_of_Codified_Ord.pdf",
+    "https://realmo.com/self-storage-facilities/for-sale/oh/summit-county/",
+    "https://www.zoneomics.com/prospect-properties/ohio/springfield-township-summit-county/self-storage-units",
+    "https://d3n9y02raazwpg.cloudfront.net/summitcounty/998d5d2d-c49e-11f0-a7da-005056a89546-d7b65d6c-b0bc-45a7-9a94-4bcbd96e93f5-1771625336.pdf",
+    "https://energyzoning.org/sites/default/files/PDF/3912301322_Allen%20Township_Ottawa_20221913.pdf",
+    "https://www.summitcountyco.gov/services/community_development/planning/development_regulations/land_use_development_code.php",
+    "https://www.northfieldcenter.com/wp-content/uploads/2019/08/Zoning-Resolution-Effective-08052019.pdf"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 8,
+   "step": "search",
+   "query": "12,000 sq ft self-service storage facility Stow OH",
+   "urls": [
+    "https://www.storagecafe.com/self-storage/us/oh/stow/",
+    "https://www.sparefoot.com/Stow-OH-self-storage.html",
+    "https://www.yelp.com/search?find_desc=Storage+Facilities&find_loc=Stow%2C+OH+44224",
+    "https://www.cubesmart.com/ohio-self-storage/stow-self-storage/",
+    "https://www.rentcafe.com/storage/oh/stow/redi-storage-1590-commerce-drive/default.aspx",
+    "https://www.selfstorage.com/self-storage/ohio/stow/",
+    "https://umh.com/self-storage/",
+    "https://www.spareboxstorage.com/storage-units/oh/stow/3950-kent-rd",
+    "https://www.storage.com/self-storage/ohio/stow/10x30-storage/",
+    "https://cityofeverett.com/wp-content/uploads/2026/04/04-13-2026-City-Council-Meeting-Agenda.pdf",
+    "https://www.cachecounty.gov/assets/meetings/countycouncil/2023/Media/05-09-2023%20AMENDED%20MEDIA%20PACKET%202.pdf",
+    "https://npshistory.com/publications/stli/hsr-hd-ellis-island.pdf",
+    "https://app.collierclerk.com/WebLink/DocView.aspx?id=257894&dbid=0&repo=BMRPROD",
+    "https://www.nj.gov/agriculture/sadc/documents/home/genpub/Elk%20Gloucester.pdf",
+    "https://mccmeetingspublic.blob.core.usgovcloudapi.net/coopercity-meet-abbe82b91c374479bbf4cac932a2c2fd/ITEM-Attachment-001-2ec7864583544663addd33557c93b881.pdf",
+    "https://citydocs.longbeach.gov/CityContracts/DocView.aspx?id=4074470&dbid=0&repo=Laserfiche-CityofLongBeach",
+    "http://www.pbcgov.com/pubInf/Agenda/20250506/6F1.pdf",
+    "https://www.dla.mil/Portals/104/Documents/Headquarters/History/FY%202024%20History.pdf?ver=6PjQJ9cFlszVtxa9yGEqyA%3D%3D",
+    "https://www.miami-airport.com/library/pdfdoc/Budget/MDAD_2021_Adopted_Budget_HB_No_915_Count_%20Adopted_Ordinance.pdf"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 9,
+   "step": "search",
+   "query": "Stow OH self-service storage facility proposal residents council news",
+   "urls": [
+    "https://www.facebook.com/KCRA3/posts/the-city-council-voted-5-0-to-pause-approvals-for-new-storage-facilities-while-t/1537663498400966/",
+    "https://www.insideselfstorage.com/self-storage-development/self-storage-development-and-zoning-activity-october-2026",
+    "https://www.facebook.com/rmurrey/posts/even-though-the-stow-amp-site-is-still-under-construction-city-council-members-a/1714294660696774/",
+    "https://www.stowohio.gov/",
+    "https://www.stowsunshineproject.com/all-articles/categories/city-council-news",
+    "https://thestowmunroefallspulse.com/article/stow-planning-commission-tables-self-storage-variance",
+    "https://www.youtube.com/watch?v=jYLEoUYsxgE",
+    "https://mytownview.com/ohio/summit/stow/meetings/2564-plan-commission-2025-01-14",
+    "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/sterile-fly-production-dispersal",
+    "https://www.imf.org/en/about/factsheets/sheets/2023/resilience-sustainability-facility-rsf",
+    "https://www.wistar.org/resources/genomics-facility/",
+    "https://doccs.ny.gov/location/adirondack-correctional-facility",
+    "http://facilitychicago.org/",
+    "https://enlargement.ec.europa.eu/funding-technical-assistance/ukraine-facility_en",
+    "https://lmf.llnl.gov/",
+    "https://idoc.illinois.gov/facilities.html",
+    "https://www.aphis.usda.gov/awa/research-facility-report/annual-summary",
+    "https://www.ga.com/magnetic-fusion/diii-d"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 10,
+   "step": "search",
+   "query": "Allen Road Stow OH self-service storage facility 2025 minutes agenda",
+   "urls": [
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/168601b3fc2bf3051e15e72d7d53aaed0.html",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/9e1d5e4967c38d4a4deb4b85ae54d7130.html",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/47e7687d4f26f887ff37af59d053b1820.html",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=3&clip_id=525&doc_id=1b45162c-d516-11f0-bb28-005056a89546",
+    "https://www.stowohio.gov/Calendar.aspx?EID=1411",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/57275986022c0daa3e54adab9425a75d0.html",
+    "https://go.boarddocs.com/oh/smfcsd/Board.nsf/goto?open&id=DZGP6T63239C",
+    "https://www.stowohio.gov/Calendar.aspx?EID=1411&month=11&year=2025&day=9&calType=0",
+    "https://www.michigan.gov/dtmb/policies/state-ad-board/sab-minutes",
+    "http://www.nwcg.gov/committees/6-minutes-for-safety",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+    "https://nebraskajudicial.gov/courts/appellate-courts-offices/daily-minutes",
+    "https://apps.apple.com/us/app/minutes-ai-meeting-note-taker/id6504206467",
+    "https://www.youtube.com/watch?v=Ki_Af_o9Q9s",
+    "https://www.cbs.com/shows/60_minutes/",
+    "https://2min2x.org/",
+    "https://myminutes.ai/",
+    "https://en.wikipedia.org/wiki/Minutes"
+   ],
+   "useful": [
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 11,
+   "step": "agenda",
+   "query": "Allen Road (on stowohio.gov)",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 12,
+   "step": "agenda",
+   "query": "4325 Allen Road (on stowohio.gov)",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 13,
+   "step": "owner",
+   "query": "4325 Allen Rd Stow OH property owner parcel record",
+   "urls": [
+    "https://fiscaloffice.summitoh.net/property-tax-appraisal",
+    "https://property.whitepages.com/property/70726f2d52704d327672776b6b4d59",
+    "https://experience.arcgis.com/experience/35130b09abe44b3e929ed52220e928b3",
+    "https://auditor.warrencountyohio.gov/PropertySearch/",
+    "https://cuyahogacounty.gov/fiscal-officer/departments/real-property",
+    "https://www.realtor.com/local/property-records/ohio/summit-county/stow/allen-rd",
+    "https://auditor.knoxcounty.oh.gov/",
+    "https://www.unioncountyohio.gov/property-search-tools",
+    "https://www.portagecounty-oh.gov/auditor-matt-kelly/pages/real-estate-transfers-and-real%C2%A0property-records",
+    "https://www.kentohio.gov/media/qsbbvkle/02-07-2024-attachment-files-pages-001-185_202402231050441007.pdf",
+    "https://open.library.ubc.ca/media/download/full-text/bcbooks/1.0361560/0.txt",
+    "https://attorneygenerallynnfitch.com/wp-content/uploads/2021/11/Final-Distributor-Settlement-Agreement-Distributors-8.13-Exhibit-Updates.pdf",
+    "https://hmd-wp.go-vip.net/wp-content/uploads/2026/10/2026-US-FDD-Hampton.pdf",
+    "https://www.alabamaag.gov/wp-content/uploads/2024/11/Kroger-Multistate-Settlement-Agreement.pdf",
+    "https://apps.lakeoswego.city/WebLink/DocView.aspx?id=2270830&dbid=0&repo=CityOfLakeOswego",
+    "https://d3n9y02raazwpg.cloudfront.net/hcnv/fc0da1f9-9dab-11ed-96ab-0050569183fa-675e0d9f-5b34-459d-bc6e-a5d71dae3f5a-1676420062.pdf",
+    "https://www.govinfo.gov/content/pkg/CREC-1996-06-26/pdf/CREC-1996-06-26-senate-bk2.pdf",
+    "https://www.redlands.gov/wp-content/uploads/2026/02/appendix_c_-_cultural_resources.pdf",
+    "https://malegislature.gov/Reports/10851/SD2497_DCAMM%20Real%20Property%20Report%202021.pdf"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 14,
+   "step": "owner",
+   "query": "Summit County OH official property search assessor auditor parcel",
+   "urls": [
+    "https://propertyaccess.summitoh.net/",
+    "https://www.summitcountyutah.gov/1013/Property-Page",
+    "https://assessorsearch.com/property-records/ohio/summit-county",
+    "https://www.summitcountyco.gov/services/community_development/planning/interactive_property_search_and_mapping_tool.php",
+    "https://publicrecords.netronline.com/state/OH/county/summit",
+    "https://summitcountyoh-web.tylerhost.net/web/",
+    "https://maps.summitcounty.org/",
+    "https://fiscaloffice.summitoh.net/",
+    "https://data-summitgis.opendata.arcgis.com/",
+    "https://www.realtor.com/local/property-records/ohio/summit-county",
+    "https://www.facebook.com/fb-answers/summit-county-auditor-parcel-search/",
+    "https://app.regrid.com/us/ut/summit",
+    "https://www.summitcountyco.gov/services/assessor/index.php",
+    "https://www.youtube.com/watch?v=N-DZzxOl688",
+    "https://dpt.colorado.gov/locality/summit-county-assessor",
+    "https://property.summitcounty.org/eaglesoftware/web/",
+    "https://ohiotaxcalculator.com/summit-county-ohio-property-tax-calculator/",
+    "https://www.youtube.com/watch?v=KINGD_B5ktQ"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 15,
+   "step": "behind",
+   "query": "\"Evan VanDeusen\" OH LLC manager member registered agent",
+   "urls": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+    "https://www.whitepages.com/name/Evan-Vandeusen",
+    "https://www.zillow.com/homedetails/1163-Oak-Tree-Rd-Akron-OH-44320/35335037_zpid/",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "useful": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+    "https://www.whitepages.com/name/Evan-Vandeusen",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 16,
+   "step": "behind",
+   "query": "\"Evan VanDeusen\" Stow OH company contact",
+   "urls": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf",
+    "https://www.zillow.com/homedetails/1163-Oak-Tree-Rd-Akron-OH-44320/35335037_zpid/",
+    "https://www.compass.com/homedetails/2963-Cliffside-Dr-Akron-OH-44321/24UF2D_pid/"
+   ],
+   "useful": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 17,
+   "step": "behind",
+   "query": "\"Evan VanDeusen\" OH self-service storage facility development project planning",
+   "urls": [
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7"
+   ],
+   "useful": [
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 18,
+   "step": "behind",
+   "query": "\"4325 Allen Road LLC\" Stow OH",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 19,
+   "step": "status",
+   "query": "Allen Road Self Service Storage Facility Stow OH 2026 approved denied appeal",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/cd438cdb-a049-11ef-ab4b-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1761155813.pdf",
+    "https://ohiorecord.org/stow/issues/self-storage-use-variance-on-fishcreek-road",
+    "https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-3554.pdf",
+    "https://mytownview.com/ohio/summit/stow/meetings/2564-building-zoning-appeals-board-2026-07-13",
+    "https://ohio-bta.modria.com/casedetails/533664",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/b1566205-cae3-11f0-a7da-005056a89546-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1792774297.pdf",
+    "https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-665.pdf",
+    "https://www.youtube.com/watch?v=jYLEoUYsxgE",
+    "https://ohio-bta.modria.com/casedetails/533310",
+    "https://attorneygenerallynnfitch.com/wp-content/uploads/2021/11/Final-Distributor-Settlement-Agreement-Distributors-8.13-Exhibit-Updates.pdf",
+    "https://www.facebook.com/Montgomerytwpohio/posts/the-montgomery-township-board-of-zoning-appeals-will-hold-a-public-hearing-on-au/122173568978966622/",
+    "https://ohiorecord.org/stow/development/efi-companies-self-storage-use-variance",
+    "https://www.naag.org/wp-content/uploads/2025/04/2024.01.03-Walmart-Settlent-Agreement.pdf",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/9c116882-a049-11ef-ab4b-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1754316045.pdf",
+    "https://www.govinfo.gov/content/pkg/FR-1981-04-23/pdf/FR-1981-04-23.pdf",
+    "https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-2745.pdf",
+    "https://trellis.law/doc/150780269/letter-concerning-sheriff-s-sale",
+    "https://www.ada.gov/law-and-regs/regulations/title-ii-2010-regulations/"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://ohiorecord.org/stow/issues/self-storage-use-variance-on-fishcreek-road"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 20,
+   "step": "status",
+   "query": "4325 Allen Road Stow OH self-service storage facility 2026 hearing extension building permit construction",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/fd7d23b4-c173-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1789073586.pdf",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=3&clip_id=525&doc_id=1b45162c-d516-11f0-bb28-005056a89546"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/fd7d23b4-c173-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1789073586.pdf"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 21,
+   "step": "status",
+   "query": "4325 Allen Road Stow OH sold for sale transfer 2026",
+   "urls": [
+    "https://www.realtor.com/realestateandhomes-detail/4325-Eagle-Ave_Stow_OH_44224_M39543-66945",
+    "https://www.zillow.com/homedetails/4325-Eagle-Ave-Stow-OH-44224/35393881_zpid/",
+    "https://property.whitepages.com/property/oh/stow/4325-maplepark-rd/70726f2d52794d6470714b78774d38",
+    "https://www.homes.com/property/4325-state-rd-akron-oh/79sshdlkjd6lp/",
+    "https://www.estately.com/OH/Stow/sold",
+    "https://bradmiklovich.kw.com/stow-ohio-realtor",
+    "https://www.oldcolony.com/property/192-5265951-4325-Tudor-Drive-Willoughby-OH-44094",
+    "https://www.compass.com/homedetails/3566-State-Rd-Cuyahoga-Falls-OH-44223/23SV3R_pid/",
+    "https://realmo.com/property/4296-kent-rd-stow-oh-44224-4325/us66-6245931",
+    "https://www.jennieallen.com/",
+    "https://www.allendowney.com/wp/",
+    "https://visitallentexas.com/",
+    "https://www.youtube.com/watch?v=P8G5Y25W3eA",
+    "https://library.municode.com/tx/allen/codes/land_development_code",
+    "https://www.shapesoftruth.com/neal-allen-bio",
+    "https://www.boozallen.com/insights/cyber/frontier-si-reaches-ot-systems.html",
+    "https://calmatters.digitaldemocracy.org/legislators/benjamin-allen-p-137",
+    "https://www.hillaryallen.com/",
+    "https://www.cityalarmpermit.us/Pages/Home.html?CityId=icDEE/LC+gg="
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 22,
+   "step": "status",
+   "query": "\"Evan VanDeusen\" Stow OH 2026",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+    "https://www.zillow.com/homedetails/2963-Cliffside-Dr-Akron-OH-44321/35334808_zpid/",
+    "https://www.compass.com/homedetails/2963-Cliffside-Dr-Akron-OH-44321/24UF2D_pid/",
+    "https://www.trulia.com/home/2963-cliffside-dr-akron-oh-44321-35334808",
+    "https://www.redfin.com/OH/Peninsula/135-Kendall-Park-Rd-44264/home/75484094",
+    "https://www.compass.com/homedetails/1163-Oak-Tree-Rd-Akron-OH-44320/24UPVL_pid/",
+    "https://www.zillow.com/homedetails/1163-Oak-Tree-Rd-Akron-OH-44320/35335037_zpid/",
+    "https://www.trulia.com/home/1163-oak-tree-rd-akron-oh-44320-35335037",
+    "https://www.411.com/person-search/Evan-Fontes?page=2",
+    "https://www.zillow.com/homedetails/135-Kendall-Park-Rd-Peninsula-OH-44264/35330916_zpid/"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 23,
+   "step": "person",
+   "query": "Evan VanDeusen director of construction development team leadership",
+   "urls": [
+    "https://www.linkedin.com/in/evanvandeusen",
+    "https://www.howardhanna.com/Agent/Content/70378/myreviews",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.backstage.com/u/evan-van-deusen/",
+    "https://www.ocfrealty.com/our-team/",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://wingatecompanies.com/about-us/our-team/eric-vandusen/",
+    "https://www.congress.gov/87/crecb/1961/05/25/GPO-CRECB-1961-pt7-6-2.pdf",
+    "https://wshsalumniassociation.org/wp-content/uploads/2020/05/Chinook_May_2020.pdf",
+    "https://hvatoday.org/hva-news/",
+    "https://www.stjohns.k12.fl.us/screening/wp-content/uploads/sites/38/2026/12/Cleared-Contractor-Vendor-List-12-16-2026.pdf.xlsx.pdf",
+    "https://www.indianastate.edu/media/6060/download?inline",
+    "https://issuu.com/flaglercollege/docs/flag-000088_iad_honorrollofdonors-2021_dpd_0125a",
+    "http://rwinters.com/council/060616.htm",
+    "https://www.fec.gov/documents/5389/Stein_threshold_001.xlsx",
+    "https://www.facebook.com/westfieldchamberindy/posts/join-us-for-our-upcoming-ribbon-cutting-ceremonies-and-grand-openings-were-excit/1169769875185300/",
+    "https://info.informs.org/hubfs/Program_Archives/Healthcare/2021%20Healthcare%20Virtual.pdf"
+   ],
+   "useful": [
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://evanvandeusen.howardhanna.com/"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 24,
+   "step": "person",
+   "query": "Evan VanDeusen OH about us team owner",
+   "urls": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+    "https://www.backstage.com/u/evan-van-deusen/",
+    "https://www.facebook.com/groups/1154392089325344/posts/1619903226107559/",
+    "https://www.linkedin.com/in/evan-van-deusen-aa95262b9",
+    "https://onthebanks.msu.edu/recordFiles/162-565-731/19411001sm.pdf",
+    "https://www.flintridgeprep.org/uploaded/pdfs/preptalk/PrepTalk-winter-2014.pdf",
+    "https://www.deltasigmapi.org/docs/default-source/DELTASIG-Magazine/1990s/1997-deltasig-vol-87-no-1-fall.pdf?sfvrsn=8381699b_2",
+    "https://www.aws.org/career-resources/students/scholarships/scholarship-recipients/",
+    "https://www.linkedin.com/in/charlotte-zelaya-04346b1b1",
+    "https://www.accp.com/prns/report.aspx?art=319",
+    "https://commencement.uconn.edu/wp-content/uploads/sites/2558/2019/06/2019CommencementProgram.pdf",
+    "http://www.digifind-it.com/hillside/data/newspapers/local-source/2009/2009-08-20.pdf",
+    "http://www.catskillcountry.com/uploads/files/20260121-170006-55b-reporter_2026-01-22.pdf",
+    "https://link.springer.com/content/pdf/10.1007/978-3-319-49425-8_620.pdf?pdf=inline%20link"
+   ],
+   "useful": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 25,
+   "step": "contact",
+   "query": "\"Evan VanDeusen\" Stow OH email phone contact",
+   "urls": [
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf"
+   ],
+   "useful": [
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 26,
+   "step": "contact",
+   "query": "\"Evan VanDeusen\" Stow OH self-service storage facility company principal owner",
+   "urls": [
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "useful": [
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 27,
+   "step": "contact",
+   "query": "Evan VanDeusen OH contact us phone email",
+   "urls": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.whitepages.com/name/Evan-Vandeusen",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.backstage.com/u/evan-van-deusen/",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+    "https://evanvandeusen.howardhanna.com/",
+    "https://rcrainfo.epa.gov/rcrainfoprod/action/public/public-site/state-contacts",
+    "https://www.toledolegalnews.com/real_estate/transfers/lucas-county-week-of-july-14-2025/article_c4bc2c75-8cc1-4500-884e-8a4afe5404b4.html",
+    "https://www.michiganbusiness.org/globalassets/documents/msf-board/msf-board-packets/msf-board-packet_april-25-2023_final.pdf",
+    "https://www.truthfinder.com/people-search/sara-vandeusen/",
+    "https://www.hsrd.research.va.gov/research/search.cfm?ProjKeyword=Ly",
+    "https://downloads.regulations.gov/CMS-2025-1823-10286/attachment_4.pdf",
+    "https://uconnhuskies.com/documents/download/2018/6/21/13_w_lacros_media_guide.pdf",
+    "https://www.linkedin.com/in/valerie-forquer-8525253",
+    "https://www.lrl.mn.gov/docs/2013/other/130565.pdf",
+    "https://theses.hal.science/tel-03187408/file/81044_LABARTHE_2020_archivage.pdf",
+    "https://issuu.com/columbusdispatch/docs/columbusmonthly_health2020"
+   ],
+   "useful": [
+    "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+    "https://www.whitepages.com/name/Evan-Vandeusen",
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+    "https://evanvandeusen.howardhanna.com/"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 28,
+   "step": "contact",
+   "query": "Evan VanDeusen self-service storage facility general contractor built",
+   "urls": [
+    "https://www.instagram.com/reel/DYMuTPZACaV/",
+    "https://www.facebook.com/carrolldanielco/posts/big-things-are-happening-at-lakeside-high-school-carroll-daniel-construction-is/1188955845790271/",
+    "https://www.youtube.com/watch?v=45JhacvmXV8",
+    "https://www.facebook.com/billystrings1/posts/debras-waltz-is-one-of-my-favorite-tunes-ive-ever-written-dedicated-to-my-mother/1718416606308188/",
+    "https://www.youtube.com/watch?v=z4_GxPHwqkA",
+    "https://vancouver.ca/",
+    "https://www.facebook.com/TahoeForestHospital/posts/measles-cases-are-on-the-rise-tahoe-forest-chief-medical-officer-dr-brian-evans-/1353365686830032/",
+    "https://www.instagram.com/reel/Dgv2KP5xkAF/",
+    "https://www.youtube.com/watch?v=CJTJ1c-Bo4Y",
+    "https://makorabco.com/resources/casestudies",
+    "https://www.youtube.com/watch?v=DScp5KaT708",
+    "https://www.evansselfstorage.com/reliable-self-storage",
+    "https://www.google.com/goto?url=CAESdwHEIkXXLSPTLQP77MfDcBuxkn6jPVW5LLGdQ-Ra5SLeoX7BAs5iJ0kV2GPX0KvPRsfkwubD15WLkH0PKPL3bCisyCugc56-1k12mwNqczAjbNGi1Wp8_BDZyJnsbHIIXkzz_PWeTMyt6hHBEziWDvdxRYoci4rk&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESdwHEIkXX1Xs04Wy3WKcOdI3vB7Tz48_qWqzVIFMtLrqrXqBxgdusxbo1H6hO2kjUu8aXkXEJXlaBvnhN3PK_EDCCPRGMEw56FBL8a6kl6OxHFHTIXKsJF4TVRe2f72TCLTQsd8BcaNtRo-gk5qJTgr15UY-3n6M8&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESaQHEIkXXQMu7W8paNuiJVWYdou7DSGN4nuamGbFKw-2hHwKFjyimdVUDXS2I2NOUfWCGXlcjg8k1bjXb1hFq_AxYtTX_ee5Y6BC29YLn-nodN81iCcsm-vh-73oxnBMb_Du1gDFTK1_sTA&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESfQHEIkXXlvjasLZ7yPmdinzYUhJRI1CyOIMTbAzpkQL-QfLNtMJrlkI72Ed96iCYHKxC4MMfOr4nodbjhahwIzDtBDSDhIRu0yVmuDP9Ro87eUmoglL0ZAvidb68x_Da8NNyI6crMQ0gzyC7X1N2Gdyhn1tIcn6ej9IXdxl9&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESowEBxCJF1wIBZkmxM-BRPzeywvuTeiBnasmr7yLwUn0E3JDvDcIF5A_8v-47KPxdCtnTST7FuCEoD4seaa41UXc3JXJeZtgdMJx5kBkRJgxAHNsd9cMzM27Pezx2hHNjfBI5EFkr_7X3t9CUn_ETVs2A03vCgbIUOOHpsF4msP1NUPeBDsxDNBCWpV6RTpSHkfFHh76V6vGFNWtHrrLtqecPZ45v&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESiwEBxCJF18poRAWumpEOxCCK52xKk9gYxpk02KI1XHdi061BM9fCxGsXDvPs8sGL_wwnJM49GOpaF_PScJvWrKq13xjdggfZ8wIGGZFwDjufyagjTZfjo7GVZ6cmPOqq5y-wz54szqqvEI5I4Ybg5fonAl9lG_RvoBOJIjNjlscel14tFvoEPk5aMz14&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA",
+    "https://www.google.com/goto?url=CAESbAHEIkXXMpq_cJcxEV_yCtAgKeXKLINGcU4ttIY-79Z1fTIK1sLh_KkrB7bGeESk9LUprXsS3A6_SeDIE3SDlzGv1JZ_-YLkc_9IGMJS-6BnKSHP5WQLvFAgEbw1RU9zkldKfVn90bZ4f4DYGg&gsessionid=lbGjnT-eIvGr2r4LoZQACuNftUhj51ttzyseCvtOZwB9wRAbc2w7GA"
+   ],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 29,
+   "step": "contact",
+   "query": "4325 Allen Road Stow OH self-service storage facility general contractor awarded",
+   "urls": [
+    "https://www.stopngostorage.com/about",
+    "https://www.funinstow.com/bids.aspx?bidID=57",
+    "https://dssbuildinggroup.com/experience/self-storage/",
+    "https://arcodb.com/industries/self-storage-construction/",
+    "https://www.arconational.com/self-storage-projects/",
+    "https://www.usaspending.gov/award/CONT_AWD_70B03C24P00000549_7014_-NONE-_-NONE-",
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+    "https://www.edcweb.com/storage-summary",
+    "https://spartanbuilt.com/industries/self-storage/",
+    "https://www.rndsystems.com/products/recombinant-human-fc-gamma-riiia-cd16a-protein-cf_4325-fc",
+    "https://www.sandvik.coromant.com/en-us/product-details?c=LNUX%2019%2019%2040-PF%20%20%20%204325",
+    "https://www.tilsatec-na.com/products/58-4325-medium-weight-cut-level-a4-glove-with-a-microfoam-nitrile-palm-coating?srsltid=AY6E963Pz0Elr0K85QFhhPZXYLxqAH5qoSE7mBkPu83DaM_Jqi0xKrIx",
+    "https://na.prysmian.com/product-center/electrification/frep-cable-spec-4325",
+    "https://8020.net/4325.html?srsltid=AY6E961JZv53GKbxz7WNnmAHInHGBbWc5ewDYKITvOEfJbSYSd4uG1QB",
+    "https://www.jettools.com/puc-43x25-resin-utility-cart",
+    "https://www.sandvik.coromant.com/en-us/product-details?c=DCMT%2011%20T3%2002-PF%20%20%20%204325",
+    "https://www.tilsatec-na.com/products/55-4325-light-weight-cut-level-a4-glove-with-a-microfoam-nitrile-palm-coating?srsltid=AY6E963wNV2hluMANE10OMS92PCrJJOkRNeCDtzLBia090Azt6HdhGgN",
+    "https://www.jettools.com/puc-4325-resin-utility-cart-plus-load-n-lock-security-cart-system",
+    "https://www.sandvik.coromant.com/en-us/product-details?c=WNMG%2008%2004%2008-PM%20%20%20%204325"
+   ],
+   "useful": [
+    "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh"
+   ],
+   "found_project": false
+  },
+  {
+   "n": 30,
+   "step": "gaps",
+   "query": "Stow Ohio Planning Commission December 8 2026 minutes PC-2026-029 storage conditional use decision",
+   "urls": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+    "https://d3n9y02raazwpg.cloudfront.net/stowohio/7798e60b-c3c7-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1796392641.pdf",
+    "https://granicus_production_attachments.s3.amazonaws.com/stowohio/d4aba4d443745eb03b3f47fa5e4711620.html",
+    "https://www.youtube.com/watch?v=qpWuIDZKg18",
+    "https://www.funinstow.com/AgendaCenter/ViewFile/Agenda/_01282025-710",
+    "https://www.youtube.com/watch?v=GOQ2F-87Tpw",
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_11252025-836",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=605&doc_id=d6a497ee-3e6a-11f1-bb28-005056a89546",
+    "https://thestowmunroefallspulse.com/article/stow-planning-commission-tables-self-storage-variance",
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+    "https://www.facebook.com/groups/1745685772452545/posts/2724919917862454/",
+    "https://www.stowohio.gov/agendacenter",
+    "https://stowohio.granicus.com/MetaViewer.php?view_id=5&clip_id=729&meta_id=81006",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=124&doc_id=b92a242e-aecd-11ed-8145-0050569183fa"
+   ],
+   "useful": [
+    "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+    "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+    "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787"
+   ],
+   "found_project": true
+  },
+  {
+   "n": 31,
+   "step": "gaps",
+   "query": "Ohio Secretary of State \"4325 Allen Road\" LLC articles of organization statutory agent",
+   "urls": [],
+   "useful": [],
+   "found_project": false
+  },
+  {
+   "n": 32,
+   "step": "gaps",
+   "query": "Ohio Secretary of State VanDeusen storage LLC member Evan VanDeusen",
+   "urls": [
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://dam.assets.ohio.gov/image/upload/v1772559866/com.ohio.gov/UNFD/County%20Lists/3.%20March/Licking_County.pdf",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "useful": [
+    "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+    "https://www.experience.com/reviews/evan-14277963",
+    "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan"
+   ],
+   "found_project": false
+  }
+ ],
+ "pages": [
+  {
+   "step": "agenda",
+   "url": "https://www.stowohio.gov/190/Planning-Development (search box: Allen Road)",
+   "result": "opened"
+  },
+  {
+   "step": "agenda",
+   "url": "https://www.stowohio.gov/190/Planning-Development (search box: 4325 Allen Road)",
+   "result": "opened"
+  },
+  {
+   "step": "owner",
+   "url": "https://www.realtor.com/local/property-records/ohio/summit-county/stow/allen-rd",
+   "result": "failed: the site refused access (429)"
+  },
+  {
+   "step": "owner",
+   "url": "https://hmd-wp.go-vip.net/wp-content/uploads/2026/10/2026-US-FDD-Hampton.pdf",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12082026-978",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://stowohio.granicus.com/services/legistar/download/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.crexi.com/properties/1937371/ohio-allen-road-land",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.funinstow.com/AgendaCenter/ViewFile/Agenda/_01142025-704",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.stowohio.gov/AgendaCenter/ViewFile/Agenda/_12092025-841",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://legistarweb-production.s3.amazonaws.com/uploads/attachment/pdf/3776154/PC-25-29_Complete_Packet.pdf",
+   "result": "failed: no readable text on the page"
+  },
+  {
+   "step": "confirm",
+   "url": "https://legistarweb-production.s3.amazonaws.com/uploads/attachment/pdf/3776157/PC-25-36_Complete_Packet.pdf",
+   "result": "failed: no readable text on the page"
+  },
+  {
+   "step": "confirm",
+   "url": "https://stowohio.granicus.com/MinutesViewer.php?view_id=5&clip_id=593&doc_id=99913246-3280-11f1-bb28-005056a89546",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://stowohio.granicus.com/AgendaViewer.php?view_id=5&clip_id=787",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.stowohio.gov/AgendaCenter/Planning-Commission-4/",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://www.universalstoragegroup.com/locations/ohio/stow/storage-units-in-stow-oh-storage-units-in-stow-oh",
+   "result": "opened"
+  },
+  {
+   "step": "confirm",
+   "url": "https://storageatlas.co/ohio/stow/allen-road-storage-stow/",
+   "result": "opened"
+  },
+  {
+   "step": "behind",
+   "url": "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "behind",
+   "url": "https://d3n9y02raazwpg.cloudfront.net/stowohio/d02c525e-87b3-11ee-852f-0050569183fa-ad254b15-db3c-45ec-a5cc-7dc5df084e12-1712330177.pdf",
+   "result": "opened"
+  },
+  {
+   "step": "status",
+   "url": "https://d3n9y02raazwpg.cloudfront.net/stowohio/fd7d23b4-c173-11f0-a7da-005056a89546-96460f33-ff60-4b13-8161-f3a9dd8e54c9-1789073586.pdf",
+   "result": "opened"
+  },
+  {
+   "step": "status",
+   "url": "https://ohiorecord.org/stow/issues/self-storage-use-variance-on-fishcreek-road",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "contact",
+   "url": "https://evanvandeusen.howardhanna.com/",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f",
+   "result": "failed: the site refused access (429)"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/",
+   "result": "failed: the site refused access"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.experience.com/reviews/evan-14277963",
+   "result": "failed: the site refused access (403)"
+  },
+  {
+   "step": "contact",
+   "url": "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties",
+   "result": "failed: the site refused access (403)"
+  }
+ ],
+ "removed": [],
+ "not_checked": [
+  "https://www.realtor.com/local/property-records/ohio/summit-county/stow/allen-rd (the site refused access (429))",
+  "Owner to look up by hand: https://propertyaccess.summitoh.net/, address 4325 Allen Rd, Stow. Look for the current owner, the sales history and the mailing name",
+  "https://legistarweb-production.s3.amazonaws.com/uploads/attachment/pdf/3776154/PC-25-29_Complete_Packet.pdf (no readable text on the page)",
+  "https://legistarweb-production.s3.amazonaws.com/uploads/attachment/pdf/3776157/PC-25-36_Complete_Packet.pdf (no readable text on the page)",
+  "https://granicus-aasmp-peak-files.s3.amazonaws.com/uploads/attachment/pdf/4532056/PC-2026-029_-_Complete_Packet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATHOFOHMMEOCNXD2W%2F20261210%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261210T011218Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=d53a560708dc5fee415903ea4c9fc75853a4d3d3bd74b3293c1ec206276308f7 (the site refused access (403))",
+  "https://ohiorecord.org/stow/issues/self-storage-use-variance-on-fishcreek-road (the site refused access (403))",
+  "https://www.howardhanna.com/Agent/Detail/Evan-VanDeusen/70378 (the site refused access (403))",
+  "https://evanvandeusen.howardhanna.com/ (the site refused access (403))",
+  "https://www.ohioresidentdatabase.com/person/OH0025590015/vandeusen-evan (the site refused access (403))",
+  "Any other pages on realtor.com: skipped, because the site kept refusing",
+  "https://www.realtor.com/realestateagents/64ed1c10a2d5368a132c843f (the site refused access (429))",
+  "https://www.homes.com/real-estate-agents/evan-vandeusen/bmh2f69/ (the site refused access)",
+  "https://www.experience.com/reviews/evan-14277963 (the site refused access (403))",
+  "https://www.ratemyagent.com/real-estate-agent/evan-vandeusen-b1ixbw/sales/properties (the site refused access (403))"
+ ],
+ "run": {
+  "date": "2026-12-28",
+  "searches": 32,
+  "pages": 15,
+  "failed_pages": 12,
+  "serper_credits": 5,
+  "cost_usd": 0.157
+ }
+}
